@@ -1,0 +1,9 @@
+openai>=1.40
+psycopg[binary]>=3.2
+pgvector>=0.3.2
+numpy>=1.26
+python-dotenv>=1.0
+PyYAML>=6.0
+streamlit>=1.38
+rich>=13.7
+pytest>=8.0

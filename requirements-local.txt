@@ -1,0 +1,3 @@
+# Optional: offline embeddings (EMBEDDING_PROVIDER=local), CPU-only ONNX runtime, ~70 MB model download.
+-r requirements.txt
+fastembed>=0.5

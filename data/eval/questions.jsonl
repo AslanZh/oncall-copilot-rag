@@ -1,0 +1,28 @@
+{"question": "Checkout returns lots of 5xx errors, how do I figure out which dependency is broken?", "expected_doc_ids": ["RB-001"], "must_include": ["Errors by code", "PAYMENT_UNAVAILABLE"]}
+{"question": "Stripe is timing out, how do I move card payments to Adyen?", "expected_doc_ids": ["RB-002"], "must_include": ["psp.failover.percentage", "psp.failover.enabled"]}
+{"question": "In which order should I change the payment failover flags and why?", "expected_doc_ids": ["RB-002", "PM-2025-04"], "must_include": ["percentage", "0"]}
+{"question": "How do I fail back to Stripe after it recovers?", "expected_doc_ids": ["RB-002"], "must_include": ["30 minutes", "50"]}
+{"question": "Checkout logs show 'sorry, too many clients already'. What should I do?", "expected_doc_ids": ["RB-003", "RB-001"], "must_include": ["pg_stat_activity", "idle in transaction"]}
+{"question": "Is it safe to restart PgBouncer during peak traffic?", "expected_doc_ids": ["RB-003", "PM-2024-11"], "must_include": ["thundering herd"]}
+{"question": "What was the root cause of the Black Friday 2024 outage and how long did it last?", "expected_doc_ids": ["PM-2024-11"], "must_include": ["47 minutes", "PgBouncer"]}
+{"question": "Redis evictions are very high on one shard, how do I find big keys?", "expected_doc_ids": ["RB-004"], "must_include": ["--bigkeys"]}
+{"question": "Can I run KEYS * on the production redis to look at keys?", "expected_doc_ids": ["RB-004"], "must_include": ["SCAN"]}
+{"question": "Order confirmation emails are delayed, consumer group lag is growing", "expected_doc_ids": ["RB-005"], "must_include": ["notif-email-sender", "12"]}
+{"question": "Why did customers get the same order email several times in June 2025?", "expected_doc_ids": ["PM-2025-06"], "must_include": ["rebalance", "max.poll.interval.ms"]}
+{"question": "Elasticsearch cluster is red and the disk is almost full", "expected_doc_ids": ["RB-006"], "must_include": ["flood stage", "read_only_allow_delete"]}
+{"question": "Search shows old prices but the indexer has no lag. What could it be?", "expected_doc_ids": ["PM-2026-03", "SVC-SEARCH"], "must_include": ["products-write"]}
+{"question": "How do I switch search back to the previous index version?", "expected_doc_ids": ["PM-2026-03", "RB-006"], "must_include": ["_aliases", "products-live"]}
+{"question": "Many users get 401 invalid signature errors right after 9 UTC on the first Tuesday of the month", "expected_doc_ids": ["RB-007", "PM-2026-08"], "must_include": ["rotation", "JWKS"]}
+{"question": "How long do services cache the JWKS and how often are signing keys rotated?", "expected_doc_ids": ["SVC-IDENTITY-NOTIF", "RB-007"], "must_include": ["10 minutes", "first Tuesday"]}
+{"question": "A pod keeps restarting with exit code 137", "expected_doc_ids": ["RB-008"], "must_include": ["OOMKilled", "--previous"]}
+{"question": "The certificate on www.shopwave.com expires in 10 days, who renews it and how?", "expected_doc_ids": ["RB-009", "PM-2025-02"], "must_include": ["DigiCert"]}
+{"question": "A deploy just broke payments, how do I roll it back with Argo CD?", "expected_doc_ids": ["RB-010"], "must_include": ["argocd app rollback", "sync-policy none"]}
+{"question": "Who needs to be paged for a SEV1 and how quickly?", "expected_doc_ids": ["POL-SEVERITY"], "must_include": ["5 minutes", "incident-commander"]}
+{"question": "How do I declare an incident in Slack?", "expected_doc_ids": ["POL-SEVERITY"], "must_include": ["/incident declare"]}
+{"question": "When is a postmortem required and when is the draft due?", "expected_doc_ids": ["POL-POSTMORTEM"], "must_include": ["5 business days"]}
+{"question": "Can I deploy a new feature to production during Cyber Week 2026?", "expected_doc_ids": ["POL-CHANGE"], "must_include": ["emergency"]}
+{"question": "What has to be load tested before Black Friday?", "expected_doc_ids": ["POL-PEAK-READINESS"], "must_include": ["5x"]}
+{"question": "What is the availability SLO of checkout and its error budget?", "expected_doc_ids": ["SVC-CHECKOUT"], "must_include": ["99.95%"]}
+{"question": "Which payment methods go through Adyen by default?", "expected_doc_ids": ["SVC-PAYMENTS"], "must_include": ["iDEAL", "Klarna"]}
+{"question": "How many PgBouncer server connections are available and what is max_connections on orders-db?", "expected_doc_ids": ["SVC-DATASTORES", "RB-003"], "must_include": ["500"]}
+{"question": "What is the CEO's favourite programming language?", "expected_doc_ids": [], "must_include": ["doesn't cover"]}
