@@ -1,6 +1,7 @@
 """Embeddings client: turns any text chunk (or user query) into a searchable vector."""
 from __future__ import annotations
 
+import os
 import time
 from abc import ABC, abstractmethod
 from typing import Literal, Sequence
@@ -75,10 +76,29 @@ class LocalEmbeddings(EmbeddingClient):
         self.dim = len(next(iter(self._model.embed(["dimension probe"]))))
 
     def embed(self, texts: Sequence[str], kind: Kind = "document") -> list[list[float]]:
-        texts = list(texts)
-        # bge models are asymmetric: queries get an instruction prefix, passages don't.
-        vectors = self._model.query_embed(texts) if kind == "query" else self._model.passage_embed(texts)
+        # Retrieval models are asymmetric: they were trained with an instruction on the query side (and nomic
+        # also on the passage side). FastEmbed's query_embed does NOT add it for these models, so we do.
+        query_prefix, passage_prefix = _prefixes(self.model)
+        prefix = query_prefix if kind == "query" else passage_prefix
+        vectors = self._model.embed([prefix + t for t in texts])
         return [v.tolist() for v in vectors]
+
+
+_RETRIEVAL_INSTRUCTION = "Represent this sentence for searching relevant passages: "
+
+
+def _prefixes(model: str) -> tuple[str, str]:
+    """(query prefix, passage prefix) recommended by each model's authors. EMBEDDING_QUERY_PREFIX overrides."""
+    override = os.getenv("EMBEDDING_QUERY_PREFIX")
+    if override is not None:
+        return override, ""
+    name = model.lower()
+    if name.startswith("nomic-ai/"):
+        return "search_query: ", "search_document: "
+    if (name.startswith("baai/bge-") and name.endswith("-en-v1.5")) or name.startswith(
+            ("snowflake/snowflake-arctic-embed", "mixedbread-ai/mxbai-embed")):
+        return _RETRIEVAL_INSTRUCTION, ""
+    return "", ""
 
 
 def get_embedding_client(settings: Settings) -> EmbeddingClient:

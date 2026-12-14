@@ -24,7 +24,7 @@ def make_openai_client(settings: Settings, provider: str) -> OpenAI:
             azure_endpoint=settings.dial_endpoint,
             api_version=settings.dial_api_version,
             max_retries=3,
-            timeout=60,
+            timeout=settings.llm_timeout,
         )
     if provider == "openai":
         if not settings.openai_api_key and not settings.openai_base_url:
@@ -33,6 +33,6 @@ def make_openai_client(settings: Settings, provider: str) -> OpenAI:
             api_key=settings.openai_api_key or "not-needed",  # local servers (Ollama, LM Studio) ignore it
             base_url=settings.openai_base_url,
             max_retries=3,
-            timeout=60,
+            timeout=settings.llm_timeout,
         )
     raise ConfigurationError(f"Unknown provider '{provider}'. Use 'dial' or 'openai'.")

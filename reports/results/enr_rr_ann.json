@@ -1,0 +1,1886 @@
+{
+  "label": "enr_rr_ann",
+  "timestamp": "2026-12-14T10:31:37+00:00",
+  "questions": "data\\eval\\hard_questions.jsonl",
+  "config": {
+    "retrieval_strategy": "hybrid",
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "top_k": 5,
+    "min_score": 0.2,
+    "chunk_max_chars": 1200,
+    "chunk_overlap_chars": 150,
+    "llm_model": "gemma2:2b",
+    "repeats": 3,
+    "with_llm": false,
+    "reuse_queries": "baseline.json",
+    "rerank_model": "jinaai/jina-reranker-v1-turbo-en",
+    "rerank_candidates": 20,
+    "rerank_annotations": true,
+    "rerank_fusion": false,
+    "enrich_chunks": true,
+    "hybrid_candidates": 20,
+    "rrf_k": 60
+  },
+  "by_split": {
+    "test": {
+      "n_in_scope": 32,
+      "recall@3": 0.671875,
+      "recall@5": 0.828125,
+      "recall@10": 0.859375,
+      "mrr@5": 0.625,
+      "doc_hit@5": 0.96875,
+      "latency_p50_ms": 1544.8380000016186,
+      "latency_p95_ms": 1783.756099990569
+    },
+    "dev": {
+      "n_in_scope": 33,
+      "recall@3": 0.696969696969697,
+      "recall@5": 0.7727272727272727,
+      "recall@10": 0.8484848484848485,
+      "mrr@5": 0.6878787878787879,
+      "doc_hit@5": 0.9393939393939394,
+      "latency_p50_ms": 1563.3603000023868,
+      "latency_p95_ms": 1901.3208999822382
+    },
+    "all": {
+      "n_in_scope": 65,
+      "recall@3": 0.6846153846153846,
+      "recall@5": 0.8,
+      "recall@10": 0.8538461538461538,
+      "mrr@5": 0.6569230769230769,
+      "doc_hit@5": 0.9538461538461539,
+      "latency_p50_ms": 1547.5797999824863,
+      "latency_p95_ms": 1931.6637000010815
+    }
+  },
+  "by_category": {
+    "symptom": {
+      "n_in_scope": 15,
+      "recall@3": 0.4666666666666667,
+      "recall@5": 0.5666666666666667,
+      "recall@10": 0.6,
+      "mrr@5": 0.5466666666666666,
+      "doc_hit@5": 0.8666666666666667,
+      "latency_p50_ms": 1600.0394000147935,
+      "latency_p95_ms": 1740.3281000151765
+    },
+    "identifier": {
+      "n_in_scope": 15,
+      "recall@3": 0.9333333333333333,
+      "recall@5": 0.9666666666666667,
+      "recall@10": 1.0,
+      "mrr@5": 0.9,
+      "doc_hit@5": 1.0,
+      "latency_p50_ms": 1737.3516999941785,
+      "latency_p95_ms": 2039.6513999730814
+    },
+    "typo_slang": {
+      "n_in_scope": 15,
+      "recall@3": 0.6666666666666666,
+      "recall@5": 0.8,
+      "recall@10": 0.9,
+      "mrr@5": 0.5944444444444444,
+      "doc_hit@5": 0.9333333333333333,
+      "latency_p50_ms": 1535.34099998069,
+      "latency_p95_ms": 1648.7438000040129
+    },
+    "multi_doc": {
+      "n_in_scope": 10,
+      "recall@3": 0.5,
+      "recall@5": 0.85,
+      "recall@10": 0.95,
+      "mrr@5": 0.575,
+      "doc_hit@5": 1.0,
+      "latency_p50_ms": 1442.7687999850605,
+      "latency_p95_ms": 1901.3208999822382
+    },
+    "follow_up": {
+      "n_in_scope": 10,
+      "recall@3": 0.85,
+      "recall@5": 0.85,
+      "recall@10": 0.85,
+      "mrr@5": 0.6333333333333333,
+      "doc_hit@5": 1.0,
+      "latency_p50_ms": null,
+      "latency_p95_ms": null
+    },
+    "out_of_scope": {
+      "n_in_scope": 0,
+      "recall@3": null,
+      "recall@5": null,
+      "recall@10": null,
+      "mrr@5": null,
+      "doc_hit@5": null,
+      "latency_p50_ms": 1371.2300000188407,
+      "latency_p95_ms": 1683.2701000093948
+    }
+  },
+  "results": [
+    {
+      "id": "S01",
+      "category": "symptom",
+      "split": "dev",
+      "question": "card payments failing for almost half the customers, PSP timeouts on the dashboard, what should I do",
+      "queries": [
+        "card payments failing for almost half the customers, PSP timeouts on the dashboard, what should I do"
+      ],
+      "latency_ms": [
+        1656.2696999753825
+      ],
+      "top_chunks": [
+        "RB-002 / When to fail over",
+        "RB-002 / Failback",
+        "RB-002 / Failover procedure",
+        "SVC-PAYMENTS / SLOs and alerts",
+        "RB-002 / Known limitations"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S02",
+      "category": "symptom",
+      "split": "test",
+      "question": "customers say the payment page shows 'Something went wrong, your card was not charged'",
+      "queries": [
+        "customers say the payment page shows 'Something went wrong, your card was not charged'"
+      ],
+      "latency_ms": [
+        1393.8262999872677
+      ],
+      "top_chunks": [
+        "RB-001 / Symptoms",
+        "PM-2025-04 / Overview",
+        "RB-002 / Known limitations",
+        "PM-2024-11 / What went well",
+        "POL-POSTMORTEM / Required sections"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@5": 0.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S03",
+      "category": "symptom",
+      "split": "dev",
+      "question": "orders are timing out at checkout and the database seems to refuse new connections",
+      "queries": [
+        "orders are timing out at checkout and the database seems to refuse new connections"
+      ],
+      "latency_ms": [
+        1527.0766000030562
+      ],
+      "top_chunks": [
+        "RB-001 / Triage: find which dependency is failing (first 5 minutes)",
+        "RB-003 / Verify",
+        "RB-003 / Overview",
+        "RB-003 / Mitigate",
+        "SVC-CHECKOUT / Dependencies"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@5": 0.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S04",
+      "category": "symptom",
+      "split": "test",
+      "question": "people are getting logged out in the middle of checkout this morning",
+      "queries": [
+        "people are getting logged out in the middle of checkout this morning"
+      ],
+      "latency_ms": [
+        1607.073399994988
+      ],
+      "top_chunks": [
+        "PM-2026-08 / Overview",
+        "SVC-CHECKOUT / Dashboards and logs",
+        "SVC-CHECKOUT / Ownership and contacts",
+        "PM-2024-11 / Overview",
+        "PM-2024-11 / What went well"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@5": 0.0,
+      "doc_hit@5": 0.0
+    },
+    {
+      "id": "S05",
+      "category": "symptom",
+      "split": "dev",
+      "question": "order confirmation emails are arriving half an hour late",
+      "queries": [
+        "order confirmation emails are arriving half an hour late"
+      ],
+      "latency_ms": [
+        1718.4508999926038
+      ],
+      "top_chunks": [
+        "RB-005 / Customer impact",
+        "PM-2025-06 / Timeline (CEST)",
+        "PM-2025-06 / Summary",
+        "PM-2025-06 / Action items",
+        "SVC-IDENTITY-NOTIF / notification-service"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@5": 0.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S06",
+      "category": "symptom",
+      "split": "test",
+      "question": "customers got the same order confirmation email five times",
+      "queries": [
+        "customers got the same order confirmation email five times"
+      ],
+      "latency_ms": [
+        1286.3803000072949
+      ],
+      "top_chunks": [
+        "PM-2025-06 / Summary",
+        "PM-2025-06 / Overview",
+        "PM-2025-06 / Action items",
+        "PM-2025-06 / Timeline (CEST)",
+        "PM-2025-06 / Root causes"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S07",
+      "category": "symptom",
+      "split": "dev",
+      "question": "the browser shows a security warning when opening our homepage",
+      "queries": [
+        "the browser shows a security warning when opening our homepage"
+      ],
+      "latency_ms": [
+        978.1818999908864
+      ],
+      "top_chunks": [
+        "POL-SEVERITY / Escalation rules",
+        "PM-2025-02 / Overview",
+        "PM-2025-02 / Timeline (CET)",
+        "PM-2025-02 / Action items",
+        "RB-009 / Diagnose"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "mrr@5": 0.2,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S08",
+      "category": "symptom",
+      "split": "test",
+      "question": "search results show old prices but checkout charges the new price",
+      "queries": [
+        "search results show old prices but checkout charges the new price"
+      ],
+      "latency_ms": [
+        1600.0394000147935
+      ],
+      "top_chunks": [
+        "PM-2026-03 / Overview",
+        "PM-2026-03 / Summary",
+        "PM-2026-03 / Action items",
+        "SVC-SEARCH / Degradation modes",
+        "PM-2026-03 / Mitigation"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S09",
+      "category": "symptom",
+      "split": "dev",
+      "question": "product search returns partial results and some queries fail completely",
+      "queries": [
+        "product search returns partial results and some queries fail completely"
+      ],
+      "latency_ms": [
+        1888.4551999799442
+      ],
+      "top_chunks": [
+        "RB-006 / Overview",
+        "PM-2026-03 / Mitigation",
+        "PM-2026-03 / Action items",
+        "SVC-SEARCH / Degradation modes",
+        "PM-2026-03 / Summary"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S10",
+      "category": "symptom",
+      "split": "test",
+      "question": "checkout pods keep restarting with exit code 137",
+      "queries": [
+        "checkout pods keep restarting with exit code 137"
+      ],
+      "latency_ms": [
+        1610.59500000556
+      ],
+      "top_chunks": [
+        "RB-008 / Diagnose",
+        "PM-2026-08 / Timeline (UTC)",
+        "RB-001 / Triage: find which dependency is failing (first 5 minutes)",
+        "PM-2024-11 / Timeline (CET)",
+        "SVC-CHECKOUT / Architecture"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S11",
+      "category": "symptom",
+      "split": "dev",
+      "question": "the error rate jumped right after we shipped a new checkout version",
+      "queries": [
+        "the error rate jumped right after we shipped a new checkout version"
+      ],
+      "latency_ms": [
+        1447.7753000101075
+      ],
+      "top_chunks": [
+        "RB-001 / Triage: find which dependency is failing (first 5 minutes)",
+        "RB-001 / Escalation",
+        "PM-2024-11 / Timeline (CET)",
+        "SVC-CHECKOUT / SLOs",
+        "RB-001 / Overview"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@5": 0.0,
+      "doc_hit@5": 0.0
+    },
+    {
+      "id": "S12",
+      "category": "symptom",
+      "split": "test",
+      "question": "the cache is throwing away lots of keys and one shard sits at 95% memory",
+      "queries": [
+        "the cache is throwing away lots of keys and one shard sits at 95% memory"
+      ],
+      "latency_ms": [
+        1649.3932000012137
+      ],
+      "top_chunks": [
+        "SVC-DATASTORES / redis-cache",
+        "RB-004 / Diagnose",
+        "RB-004 / Mitigate",
+        "RB-004 / Overview",
+        "RB-004 / Why it matters"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S13",
+      "category": "symptom",
+      "split": "dev",
+      "question": "we see a wave of do_not_honor card declines, should we switch to the backup PSP?",
+      "queries": [
+        "we see a wave of do_not_honor card declines, should we switch to the backup PSP?"
+      ],
+      "latency_ms": [
+        1259.8043000034522
+      ],
+      "top_chunks": [
+        "SVC-PAYMENTS / SLOs and alerts",
+        "RB-002 / When to fail over",
+        "PM-2025-04 / Timeline (CEST)",
+        "RB-002 / Known limitations",
+        "RB-002 / Failback"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S14",
+      "category": "symptom",
+      "split": "test",
+      "question": "product indices became read-only and the data nodes are almost out of disk",
+      "queries": [
+        "product indices became read-only and the data nodes are almost out of disk"
+      ],
+      "latency_ms": [
+        1740.3281000151765
+      ],
+      "top_chunks": [
+        "RB-006 / Mitigate",
+        "RB-006 / Diagnose",
+        "SVC-SEARCH / Architecture",
+        "SVC-SEARCH / Overview",
+        "PM-2026-03 / Summary"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "S15",
+      "category": "symptom",
+      "split": "dev",
+      "question": "password reset emails are not arriving and support tickets are piling up",
+      "queries": [
+        "password reset emails are not arriving and support tickets are piling up"
+      ],
+      "latency_ms": [
+        1404.9343000224326
+      ],
+      "top_chunks": [
+        "RB-005 / Customer impact",
+        "RB-005 / Verify",
+        "SVC-IDENTITY-NOTIF / notification-service",
+        "RB-005 / Overview",
+        "SVC-CHECKOUT / Feature flags"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I01",
+      "category": "identifier",
+      "split": "test",
+      "question": "PaymentsPSPErrorRate firing",
+      "queries": [
+        "PaymentsPSPErrorRate firing"
+      ],
+      "latency_ms": [
+        1241.079399973387
+      ],
+      "top_chunks": [
+        "PM-2025-04 / Timeline (CEST)",
+        "SVC-PAYMENTS / SLOs and alerts",
+        "RB-002 / Overview",
+        "RB-001 / Symptoms",
+        "PM-2025-04 / Overview"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I02",
+      "category": "identifier",
+      "split": "dev",
+      "question": "PgBouncerClientsWaiting",
+      "queries": [
+        "PgBouncerClientsWaiting"
+      ],
+      "latency_ms": [
+        1669.5467999961693
+      ],
+      "top_chunks": [
+        "RB-003 / Overview",
+        "SVC-DATASTORES / PgBouncer",
+        "PM-2024-11 / Action items",
+        "RB-003 / Diagnose",
+        "RB-003 / Verify"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I03",
+      "category": "identifier",
+      "split": "test",
+      "question": "pq: sorry, too many clients already",
+      "queries": [
+        "pq: sorry, too many clients already"
+      ],
+      "latency_ms": [
+        1547.5797999824863
+      ],
+      "top_chunks": [
+        "RB-003 / Overview",
+        "RB-001 / Triage: find which dependency is failing (first 5 minutes)",
+        "PM-2024-11 / Action items",
+        "SVC-DATASTORES / PgBouncer",
+        "PM-2026-08 / Root causes"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I04",
+      "category": "identifier",
+      "split": "dev",
+      "question": "kid not found",
+      "queries": [
+        "kid not found"
+      ],
+      "latency_ms": [
+        1361.6266000026371
+      ],
+      "top_chunks": [
+        "RB-007 / Overview",
+        "PM-2026-08 / Root causes",
+        "PM-2026-08 / Action items",
+        "RB-007 / Diagnose",
+        "PM-2026-08 / Summary"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I05",
+      "category": "identifier",
+      "split": "test",
+      "question": "NotificationLagHigh",
+      "queries": [
+        "NotificationLagHigh"
+      ],
+      "latency_ms": [
+        1783.756099990569
+      ],
+      "top_chunks": [
+        "RB-005 / Overview",
+        "RB-005 / Mitigate",
+        "PM-2025-06 / Timeline (CEST)",
+        "RB-005 / Diagnose",
+        "RB-005 / Verify"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I06",
+      "category": "identifier",
+      "split": "dev",
+      "question": "OUT_OF_STOCK_UNKNOWN",
+      "queries": [
+        "OUT_OF_STOCK_UNKNOWN"
+      ],
+      "latency_ms": [
+        1800.4650000075344
+      ],
+      "top_chunks": [
+        "SVC-CHECKOUT / Dependencies",
+        "RB-001 / Triage: find which dependency is failing (first 5 minutes)",
+        "SVC-SEARCH / SLOs",
+        "PM-2026-08 / Root causes",
+        "PM-2026-08 / Action items"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I07",
+      "category": "identifier",
+      "split": "test",
+      "question": "checkout.degraded-mode",
+      "queries": [
+        "checkout.degraded-mode"
+      ],
+      "latency_ms": [
+        1737.3516999941785
+      ],
+      "top_chunks": [
+        "SVC-CHECKOUT / Feature flags",
+        "RB-001 / Mitigation",
+        "SVC-SEARCH / Degradation modes",
+        "SVC-CHECKOUT / Dependencies",
+        "POL-SEVERITY / Roles"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I08",
+      "category": "identifier",
+      "split": "dev",
+      "question": "ESClusterRed",
+      "queries": [
+        "ESClusterRed"
+      ],
+      "latency_ms": [
+        2039.6513999730814
+      ],
+      "top_chunks": [
+        "RB-006 / Overview",
+        "RB-006 / Diagnose",
+        "RB-006 / Mitigate",
+        "RB-006 / Verify",
+        "RB-008 / Overview"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I09",
+      "category": "identifier",
+      "split": "test",
+      "question": "CertificateExpiringSoon",
+      "queries": [
+        "CertificateExpiringSoon"
+      ],
+      "latency_ms": [
+        1988.6765999835916
+      ],
+      "top_chunks": [
+        "RB-009 / Overview",
+        "RB-009 / Diagnose",
+        "RB-009 / Mitigate",
+        "RB-009 / Certificate inventory",
+        "RB-009 / Prevention"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I10",
+      "category": "identifier",
+      "split": "dev",
+      "question": "KubePodCrashLooping",
+      "queries": [
+        "KubePodCrashLooping"
+      ],
+      "latency_ms": [
+        2039.8303999972995
+      ],
+      "top_chunks": [
+        "RB-008 / Overview",
+        "RB-008 / Verify",
+        "RB-008 / Diagnose",
+        "RB-008 / Mitigate",
+        "RB-007 / Mitigate"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I11",
+      "category": "identifier",
+      "split": "test",
+      "question": "ArgoAutoSyncDisabled",
+      "queries": [
+        "ArgoAutoSyncDisabled"
+      ],
+      "latency_ms": [
+        1931.6637000010815
+      ],
+      "top_chunks": [
+        "RB-010 / After the incident",
+        "RB-010 / Fast rollback (during an incident)",
+        "RB-008 / Mitigate",
+        "RB-010 / Overview",
+        "RB-010 / Feature flags instead of rollback"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I12",
+      "category": "identifier",
+      "split": "dev",
+      "question": "CatalogIndexLagHigh",
+      "queries": [
+        "CatalogIndexLagHigh"
+      ],
+      "latency_ms": [
+        1752.6690000086091
+      ],
+      "top_chunks": [
+        "RB-006 / Verify",
+        "SVC-SEARCH / SLOs",
+        "PM-2026-03 / Detection gap",
+        "RB-006 / Diagnose",
+        "SVC-SEARCH / Overview"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I13",
+      "category": "identifier",
+      "split": "test",
+      "question": "max.poll.interval.ms exceeded",
+      "queries": [
+        "max.poll.interval.ms exceeded"
+      ],
+      "latency_ms": [
+        1615.1803999964613
+      ],
+      "top_chunks": [
+        "PM-2025-06 / Summary",
+        "RB-005 / Mitigate",
+        "PM-2025-06 / Root causes",
+        "PM-2025-06 / Action items",
+        "SVC-DATASTORES / redis-cache"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I14",
+      "category": "identifier",
+      "split": "dev",
+      "question": "RedisEvictionsHigh",
+      "queries": [
+        "RedisEvictionsHigh"
+      ],
+      "latency_ms": [
+        1367.5784000079148
+      ],
+      "top_chunks": [
+        "RB-004 / Overview",
+        "SVC-DATASTORES / redis-cache",
+        "RB-004 / Diagnose",
+        "RB-004 / Mitigate",
+        "RB-004 / Why it matters"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "I15",
+      "category": "identifier",
+      "split": "test",
+      "question": "notifications.email.dlq",
+      "queries": [
+        "notifications.email.dlq"
+      ],
+      "latency_ms": [
+        1365.7451999897603
+      ],
+      "top_chunks": [
+        "RB-005 / Mitigate",
+        "RB-005 / Overview",
+        "SVC-IDENTITY-NOTIF / notification-service",
+        "RB-005 / Diagnose",
+        "RB-005 / Customer impact"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T01",
+      "category": "typo_slang",
+      "split": "dev",
+      "question": "pgbouncr pool maxd, chekout erroring",
+      "queries": [
+        "pgbouncr pool maxd, chekout erroring"
+      ],
+      "latency_ms": [
+        1648.7438000040129
+      ],
+      "top_chunks": [
+        "PM-2024-11 / Timeline (CET)",
+        "PM-2024-11 / Summary",
+        "RB-003 / Overview",
+        "RB-003 / Verify",
+        "PM-2024-11 / What went wrong"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.5,
+      "mrr@5": 0.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T02",
+      "category": "typo_slang",
+      "split": "test",
+      "question": "stripe ded, how to swtich cards to adyn",
+      "queries": [
+        "stripe ded, how to swtich cards to adyn"
+      ],
+      "latency_ms": [
+        996.4856999868061
+      ],
+      "top_chunks": [
+        "RB-002 / Failback",
+        "RB-002 / When to fail over",
+        "RB-002 / Failover procedure",
+        "RB-002 / Known limitations",
+        "PM-2025-04 / Timeline (CEST)"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T03",
+      "category": "typo_slang",
+      "split": "dev",
+      "question": "es clstr red wat do",
+      "queries": [
+        "es clstr red wat do"
+      ],
+      "latency_ms": [
+        1631.71919999877
+      ],
+      "top_chunks": [
+        "RB-006 / Overview",
+        "RB-006 / Diagnose",
+        "RB-006 / Mitigate",
+        "RB-006 / Verify",
+        "RB-004 / Verify"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T04",
+      "category": "typo_slang",
+      "split": "test",
+      "question": "401s everywhere after key rotaton",
+      "queries": [
+        "401s everywhere after key rotaton"
+      ],
+      "latency_ms": [
+        1321.4492999832146
+      ],
+      "top_chunks": [
+        "PM-2026-08 / Timeline (UTC)",
+        "PM-2026-08 / Overview",
+        "RB-007 / Most likely cause: signing key rotation",
+        "RB-007 / Mitigate",
+        "RB-007 / Diagnose"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T05",
+      "category": "typo_slang",
+      "split": "dev",
+      "question": "pods oom crashloopin",
+      "queries": [
+        "pods oom crashloopin"
+      ],
+      "latency_ms": [
+        1563.3603000023868
+      ],
+      "top_chunks": [
+        "RB-008 / Diagnose",
+        "RB-008 / Verify",
+        "RB-008 / Overview",
+        "RB-008 / Mitigate",
+        "RB-001 / Triage: find which dependency is failing (first 5 minutes)"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T06",
+      "category": "typo_slang",
+      "split": "test",
+      "question": "rolback bad deploy argo asap",
+      "queries": [
+        "rolback bad deploy argo asap"
+      ],
+      "latency_ms": [
+        1642.2577000048477
+      ],
+      "top_chunks": [
+        "RB-010 / Fast rollback (during an incident)",
+        "RB-010 / After the incident",
+        "RB-010 / Database migrations",
+        "RB-010 / Overview",
+        "RB-010 / Feature flags instead of rollback"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T07",
+      "category": "typo_slang",
+      "split": "dev",
+      "question": "redis evictons thru the roof, big keys?",
+      "queries": [
+        "redis evictons thru the roof, big keys?"
+      ],
+      "latency_ms": [
+        1558.4238000155892
+      ],
+      "top_chunks": [
+        "RB-004 / Why it matters",
+        "RB-004 / Diagnose",
+        "SVC-DATASTORES / redis-cache",
+        "RB-004 / Mitigate",
+        "RB-004 / Overview"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T08",
+      "category": "typo_slang",
+      "split": "test",
+      "question": "kafka lag on notif svc, emails slow af",
+      "queries": [
+        "kafka lag on notif svc, emails slow af"
+      ],
+      "latency_ms": [
+        1459.7465000115335
+      ],
+      "top_chunks": [
+        "RB-005 / Verify",
+        "RB-005 / Mitigate",
+        "RB-005 / Overview",
+        "RB-005 / Diagnose",
+        "SVC-IDENTITY-NOTIF / notification-service"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.25,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T09",
+      "category": "typo_slang",
+      "split": "dev",
+      "question": "cert expird on the cdn again??",
+      "queries": [
+        "cert expird on the cdn again??"
+      ],
+      "latency_ms": [
+        991.5904000226874
+      ],
+      "top_chunks": [
+        "RB-009 / Certificate inventory",
+        "RB-009 / Mitigate",
+        "RB-009 / Prevention",
+        "PM-2025-02 / Action items",
+        "PM-2025-02 / Root cause"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T10",
+      "category": "typo_slang",
+      "split": "test",
+      "question": "who do i page for a sev1",
+      "queries": [
+        "who do i page for a sev1"
+      ],
+      "latency_ms": [
+        1535.34099998069
+      ],
+      "top_chunks": [
+        "POL-SEVERITY / Roles",
+        "POL-SEVERITY / Escalation rules",
+        "POL-SEVERITY / Severity levels",
+        "POL-SEVERITY / How to declare an incident",
+        "RB-001 / Escalation"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T11",
+      "category": "typo_slang",
+      "split": "dev",
+      "question": "can i push to prod friday arvo",
+      "queries": [
+        "can i push to prod friday arvo"
+      ],
+      "latency_ms": [
+        1569.753199990373
+      ],
+      "top_chunks": [
+        "POL-CHANGE / Normal deployment windows",
+        "RB-006 / Mitigate",
+        "POL-CHANGE / Change freezes",
+        "RB-010 / Fast rollback (during an incident)",
+        "RB-006 / Diagnose"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T12",
+      "category": "typo_slang",
+      "split": "test",
+      "question": "pm deadline after a sev1?",
+      "queries": [
+        "pm deadline after a sev1?"
+      ],
+      "latency_ms": [
+        1479.4865000003483
+      ],
+      "top_chunks": [
+        "PM-2025-04 / Overview",
+        "POL-POSTMORTEM / Action items",
+        "PM-2026-08 / Timeline (UTC)",
+        "PM-2025-02 / Action items",
+        "PM-2026-08 / Overview"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@5": 0.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T13",
+      "category": "typo_slang",
+      "split": "dev",
+      "question": "failback to stripe steps pls",
+      "queries": [
+        "failback to stripe steps pls"
+      ],
+      "latency_ms": [
+        1122.3946000100113
+      ],
+      "top_chunks": [
+        "RB-002 / Failback",
+        "PM-2025-04 / Timeline (CEST)",
+        "RB-002 / Overview",
+        "PM-2025-04 / Action items",
+        "PM-2025-04 / Summary"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T14",
+      "category": "typo_slang",
+      "split": "test",
+      "question": "chkout 5xx spike, triage?",
+      "queries": [
+        "chkout 5xx spike, triage?"
+      ],
+      "latency_ms": [
+        1307.5222999905236
+      ],
+      "top_chunks": [
+        "RB-001 / Triage: find which dependency is failing (first 5 minutes)",
+        "RB-002 / When to fail over",
+        "SVC-PAYMENTS / SLOs and alerts",
+        "RB-001 / Overview",
+        "RB-001 / Symptoms"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "T15",
+      "category": "typo_slang",
+      "split": "dev",
+      "question": "bf pgb pool size this yr",
+      "queries": [
+        "bf pgb pool size this yr"
+      ],
+      "latency_ms": [
+        1732.288700004574
+      ],
+      "top_chunks": [
+        "PM-2024-11 / Timeline (CET)",
+        "PM-2024-11 / Summary",
+        "PM-2024-11 / Action items",
+        "RB-003 / Mitigate",
+        "PM-2024-11 / Root cause"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.0,
+      "doc_hit@5": 0.0
+    },
+    {
+      "id": "M01",
+      "category": "multi_doc",
+      "split": "test",
+      "question": "What changed in the PSP failover procedure after the April 2025 Stripe incident, and why?",
+      "queries": [
+        "What changed in the PSP failover procedure after the April 2025 Stripe incident, and why?"
+      ],
+      "latency_ms": [
+        1254.3073999986518
+      ],
+      "top_chunks": [
+        "PM-2025-04 / Timeline (CEST)",
+        "PM-2025-04 / Summary",
+        "RB-002 / When to fail over",
+        "RB-002 / Failover procedure",
+        "PM-2025-04 / Root causes"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.25,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M02",
+      "category": "multi_doc",
+      "split": "dev",
+      "question": "Why must we never restart PgBouncer at peak, and what happened when someone did?",
+      "queries": [
+        "Why must we never restart PgBouncer at peak, and what happened when someone did?"
+      ],
+      "latency_ms": [
+        1619.4359000073746
+      ],
+      "top_chunks": [
+        "PM-2024-11 / Timeline (CET)",
+        "PM-2024-11 / Action items",
+        "RB-003 / Mitigate",
+        "PM-2024-11 / What went wrong",
+        "PM-2024-11 / Root cause"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M03",
+      "category": "multi_doc",
+      "split": "test",
+      "question": "How many PgBouncer replicas can run at pool size 120 without exceeding the database connection limit?",
+      "queries": [
+        "How many PgBouncer replicas can run at pool size 120 without exceeding the database connection limit?"
+      ],
+      "latency_ms": [
+        1544.8380000016186
+      ],
+      "top_chunks": [
+        "RB-003 / Mitigate",
+        "PM-2024-11 / Action items",
+        "PM-2024-11 / Summary",
+        "SVC-DATASTORES / PgBouncer",
+        "RB-003 / Diagnose"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M04",
+      "category": "multi_doc",
+      "split": "dev",
+      "question": "What prevents duplicate notification emails today, and which incident caused it to be added?",
+      "queries": [
+        "What prevents duplicate notification emails today, and which incident caused it to be added?"
+      ],
+      "latency_ms": [
+        1385.703400010243
+      ],
+      "top_chunks": [
+        "PM-2025-06 / Summary",
+        "PM-2025-06 / Root causes",
+        "SVC-IDENTITY-NOTIF / notification-service",
+        "PM-2025-06 / Timeline (CEST)",
+        "RB-005 / Verify"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M05",
+      "category": "multi_doc",
+      "split": "test",
+      "question": "How is the CDN certificate monitored now, and who owns its renewal?",
+      "queries": [
+        "How is the CDN certificate monitored now, and who owns its renewal?"
+      ],
+      "latency_ms": [
+        1266.1873999750242
+      ],
+      "top_chunks": [
+        "PM-2025-02 / Summary",
+        "RB-009 / Certificate inventory",
+        "PM-2025-02 / Root cause",
+        "PM-2025-02 / Action items",
+        "RB-009 / Prevention"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.25,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M06",
+      "category": "multi_doc",
+      "split": "dev",
+      "question": "How do I roll search back to the previous index version?",
+      "queries": [
+        "How do I roll search back to the previous index version?"
+      ],
+      "latency_ms": [
+        1901.3208999822382
+      ],
+      "top_chunks": [
+        "PM-2026-03 / Mitigation",
+        "RB-006 / Mitigate",
+        "RB-010 / Fast rollback (during an incident)",
+        "RB-010 / Database migrations",
+        "RB-010 / Overview"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M07",
+      "category": "multi_doc",
+      "split": "test",
+      "question": "During the holiday change freeze, who must approve rolling back a feature flag during an incident?",
+      "queries": [
+        "During the holiday change freeze, who must approve rolling back a feature flag during an incident?"
+      ],
+      "latency_ms": [
+        1547.927499981597
+      ],
+      "top_chunks": [
+        "POL-CHANGE / Emergency changes",
+        "POL-SEVERITY / Roles",
+        "POL-CHANGE / Change freezes",
+        "RB-010 / Feature flags instead of rollback",
+        "POL-CHANGE / Normal deployment windows"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M08",
+      "category": "multi_doc",
+      "split": "dev",
+      "question": "Which JWKS safeguards were added after the August 2026 outage, and how is the pre-publication window supposed to work?",
+      "queries": [
+        "Which JWKS safeguards were added after the August 2026 outage, and how is the pre-publication window supposed to work?"
+      ],
+      "latency_ms": [
+        1223.1753999949433
+      ],
+      "top_chunks": [
+        "PM-2026-08 / Summary",
+        "RB-007 / Related",
+        "PM-2026-08 / Action items",
+        "SVC-IDENTITY-NOTIF / auth-service",
+        "PM-2026-08 / Root causes"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M09",
+      "category": "multi_doc",
+      "split": "test",
+      "question": "What must be verified for PgBouncer and orders-db before a big marketing campaign?",
+      "queries": [
+        "What must be verified for PgBouncer and orders-db before a big marketing campaign?"
+      ],
+      "latency_ms": [
+        1676.4799999946263
+      ],
+      "top_chunks": [
+        "RB-003 / Verify",
+        "RB-003 / Mitigate",
+        "SVC-DATASTORES / orders-db (PostgreSQL)",
+        "SVC-DATASTORES / PgBouncer",
+        "RB-003 / Overview"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.5,
+      "recall@10": 1.0,
+      "mrr@5": 0.25,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "M10",
+      "category": "multi_doc",
+      "split": "dev",
+      "question": "A SEV1 checkout outage has lasted over an hour. Who do I inform, and what does a minute of downtime cost us?",
+      "queries": [
+        "A SEV1 checkout outage has lasted over an hour. Who do I inform, and what does a minute of downtime cost us?"
+      ],
+      "latency_ms": [
+        1442.7687999850605
+      ],
+      "top_chunks": [
+        "POL-SEVERITY / Severity levels",
+        "PM-2024-11 / Overview",
+        "POL-SEVERITY / Escalation rules",
+        "SVC-CHECKOUT / Overview",
+        "RB-001 / Escalation"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F01",
+      "category": "follow_up",
+      "split": "test",
+      "question": "and how do I undo it once Stripe is healthy?",
+      "queries": [
+        "undo psp failover percentage 100 true  Adyen",
+        "undo psp failover percentage 100 true  stripe healthy",
+        "undo psp failover percentage 100 true  stripe healthy"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "PM-2025-04 / Timeline (CEST)",
+        "RB-002 / When to fail over",
+        "RB-002 / Failback",
+        "RB-002 / Failover procedure",
+        "PM-2025-04 / Action items"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.3333333333333333,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F02",
+      "category": "follow_up",
+      "split": "dev",
+      "question": "ok it's legit peak traffic, can I just add more?",
+      "queries": [
+        "pg_stat_activity long transactions orders-db peak traffic",
+        "pg_stat_activity long transactions orders-db peak traffic",
+        "pg_stat_activity long transactions orders-db peak traffic"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "RB-003 / Mitigate",
+        "RB-003 / Diagnose",
+        "POL-PEAK-READINESS / Capacity",
+        "SVC-DATASTORES / orders-db (PostgreSQL)",
+        "SVC-DATASTORES / PgBouncer"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F03",
+      "category": "follow_up",
+      "split": "test",
+      "question": "disk was the cause and I freed space, but the indices are still read-only",
+      "queries": [
+        "es-catalog-prod cluster health, allocation explain, disk usage, read-only indices",
+        "es-catalog-prod cluster health, allocation explain, disk usage, read-only indices",
+        "es-catalog-prod cluster health, allocation explain, disk usage, read-only indices"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "RB-006 / Diagnose",
+        "RB-006 / Mitigate",
+        "SVC-SEARCH / Overview",
+        "SVC-SEARCH / Architecture",
+        "RB-006 / Verify"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F04",
+      "category": "follow_up",
+      "split": "dev",
+      "question": "only checkout-api is failing, the others are fine",
+      "queries": [
+        "checkout-api 401 errors",
+        "checkout-api 401 errors",
+        "checkout-api 401 errors"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "RB-007 / Mitigate",
+        "SVC-CHECKOUT / SLOs",
+        "RB-001 / Triage: find which dependency is failing (first 5 minutes)",
+        "SVC-CHECKOUT / Dependencies",
+        "RB-001 / Escalation"
+      ],
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@10": 0.5,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F05",
+      "category": "follow_up",
+      "split": "test",
+      "question": "the incident is over now, what do I need to clean up?",
+      "queries": [
+        "argocd app rollback RB-010 cleanup",
+        "argocd app rollback RB-010 cleanup",
+        "argocd app rollback RB-010 cleanup"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "RB-010 / Fast rollback (during an incident)",
+        "RB-010 / After the incident",
+        "RB-010 / Feature flags instead of rollback",
+        "RB-010 / Overview",
+        "RB-010 / Database migrations"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F06",
+      "category": "follow_up",
+      "split": "dev",
+      "question": "logs are full of SendGrid 429",
+      "queries": [
+        "SendGrid 429 logs full",
+        "SendGrid 429 logs full",
+        "SendGrid 429 logs full"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "RB-005 / Diagnose",
+        "RB-005 / Mitigate",
+        "SVC-IDENTITY-NOTIF / notification-service",
+        "PM-2025-06 / Overview",
+        "SVC-CHECKOUT / Dashboards and logs"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F07",
+      "category": "follow_up",
+      "split": "test",
+      "question": "where are the credentials for the portal?",
+      "queries": [
+        "where are the credentials for the portal www.shopwave.com",
+        "where are the credentials for the portal www.shopwave.com",
+        "where are the credentials for the portal www.shopwave.com"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "PM-2025-02 / Action items",
+        "PM-2025-02 / Timeline (CET)",
+        "RB-009 / Certificate inventory",
+        "PM-2025-02 / Overview",
+        "PM-2025-02 / Root cause"
+      ],
+      "recall@3": 0.0,
+      "recall@5": 0.0,
+      "recall@10": 0.0,
+      "mrr@5": 0.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F08",
+      "category": "follow_up",
+      "split": "dev",
+      "question": "what were the action items?",
+      "queries": [
+        "PgBouncer pool capacity issues during Black Friday 2024 outage action items",
+        "PgBouncer pool capacity issues during Black Friday 2024 outage action items",
+        "PgBouncer pool capacity issues during Black Friday 2024 outage action items"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "PM-2024-11 / Action items",
+        "PM-2024-11 / Root cause",
+        "PM-2024-11 / What went wrong",
+        "PM-2024-11 / What went well",
+        "PM-2024-11 / Overview"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F09",
+      "category": "follow_up",
+      "split": "test",
+      "question": "it's mostly cart snapshots",
+      "queries": [
+        "redis-cli --bigkeys cart snapshots",
+        "redis-cli --bigkeys cart snapshots key counts per prefix [RB-004]",
+        "redis-cli --bigkeys cart snapshots key counts per prefix [RB-004]"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "RB-004 / Diagnose",
+        "RB-004 / Mitigate",
+        "RB-004 / Why it matters",
+        "SVC-DATASTORES / redis-cache",
+        "RB-004 / Overview"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 0.5,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "F10",
+      "category": "follow_up",
+      "split": "dev",
+      "question": "how fast must the IC be paged for the highest one?",
+      "queries": [
+        "incident page time for SEV4",
+        "incident page time for SEV4",
+        "incident page time for SEV4"
+      ],
+      "latency_ms": [],
+      "top_chunks": [
+        "POL-SEVERITY / Severity levels",
+        "POL-SEVERITY / Escalation rules",
+        "POL-SEVERITY / Roles",
+        "PM-2024-11 / Overview",
+        "POL-POSTMORTEM / When a postmortem is required"
+      ],
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr@5": 1.0,
+      "doc_hit@5": 1.0
+    },
+    {
+      "id": "O01",
+      "category": "out_of_scope",
+      "split": "test",
+      "question": "How do I configure Datadog SLO monitors?",
+      "queries": [
+        "How do I configure Datadog SLO monitors?"
+      ],
+      "latency_ms": [
+        1180.491900013294
+      ],
+      "top_chunks": [
+        "SVC-DATASTORES / orders-db (PostgreSQL)",
+        "SVC-PAYMENTS / SLOs and alerts",
+        "PM-2025-02 / Root cause",
+        "SVC-SEARCH / SLOs",
+        "SVC-CHECKOUT / SLOs"
+      ]
+    },
+    {
+      "id": "O02",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "What is the failover procedure for the analytics RDS database?",
+      "queries": [
+        "What is the failover procedure for the analytics RDS database?"
+      ],
+      "latency_ms": [
+        1280.5074999923818
+      ],
+      "top_chunks": [
+        "RB-002 / Failover procedure",
+        "RB-002 / Failback",
+        "SVC-DATASTORES / orders-db (PostgreSQL)",
+        "PM-2025-04 / Action items",
+        "RB-002 / Overview"
+      ]
+    },
+    {
+      "id": "O03",
+      "category": "out_of_scope",
+      "split": "test",
+      "question": "How do I reset my corporate laptop password?",
+      "queries": [
+        "How do I reset my corporate laptop password?"
+      ],
+      "latency_ms": [
+        1530.1140999945346
+      ],
+      "top_chunks": [
+        "RB-005 / Customer impact",
+        "RB-009 / Mitigate",
+        "PM-2025-02 / Root cause",
+        "RB-009 / Overview",
+        "PM-2025-02 / Action items"
+      ]
+    },
+    {
+      "id": "O04",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "What is ShopWave's parental leave policy?",
+      "queries": [
+        "What is ShopWave's parental leave policy?"
+      ],
+      "latency_ms": [
+        877.6635999965947
+      ],
+      "top_chunks": [
+        "PM-2025-02 / Timeline (CET)",
+        "RB-009 / Certificate inventory",
+        "RB-010 / Database migrations",
+        "PM-2025-02 / Root cause",
+        "PM-2025-02 / Overview"
+      ]
+    },
+    {
+      "id": "O05",
+      "category": "out_of_scope",
+      "split": "test",
+      "question": "How do I fail over PayPal payments to another provider?",
+      "queries": [
+        "How do I fail over PayPal payments to another provider?"
+      ],
+      "latency_ms": [
+        1371.2300000188407
+      ],
+      "top_chunks": [
+        "PM-2025-04 / Overview",
+        "PM-2025-04 / Action items",
+        "RB-002 / Failover procedure",
+        "RB-002 / Overview",
+        "RB-002 / Failback"
+      ]
+    },
+    {
+      "id": "O06",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "What is the runbook for MongoDB replica set elections?",
+      "queries": [
+        "What is the runbook for MongoDB replica set elections?"
+      ],
+      "latency_ms": [
+        1592.6025999942794
+      ],
+      "top_chunks": [
+        "PM-2024-11 / Action items",
+        "PM-2025-04 / Root causes",
+        "SVC-DATASTORES / orders-db (PostgreSQL)",
+        "POL-PEAK-READINESS / Operations",
+        "RB-002 / Overview"
+      ]
+    },
+    {
+      "id": "O07",
+      "category": "out_of_scope",
+      "split": "test",
+      "question": "Who won the 2022 football World Cup?",
+      "queries": [
+        "Who won the 2022 football World Cup?"
+      ],
+      "latency_ms": [
+        1138.016199984122
+      ],
+      "top_chunks": [
+        "POL-PEAK-READINESS / Operations",
+        "PM-2024-11 / Overview",
+        "POL-CHANGE / Change freezes",
+        "RB-002 / Overview",
+        "RB-008 / Mitigate"
+      ]
+    },
+    {
+      "id": "O08",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "How do I rotate the Twilio SMS API key?",
+      "queries": [
+        "How do I rotate the Twilio SMS API key?"
+      ],
+      "latency_ms": [
+        1394.3079999880865
+      ],
+      "top_chunks": [
+        "PM-2026-08 / Action items",
+        "RB-007 / Mitigate",
+        "SVC-IDENTITY-NOTIF / auth-service",
+        "PM-2026-08 / Root causes",
+        "PM-2026-08 / Timeline (UTC)"
+      ]
+    },
+    {
+      "id": "O09",
+      "category": "out_of_scope",
+      "split": "test",
+      "question": "What is the on-call compensation rate for a weekend shift?",
+      "queries": [
+        "What is the on-call compensation rate for a weekend shift?"
+      ],
+      "latency_ms": [
+        1591.3998000032734
+      ],
+      "top_chunks": [
+        "PM-2025-04 / Summary",
+        "POL-PEAK-READINESS / Operations",
+        "POL-CHANGE / Normal deployment windows",
+        "RB-001 / Escalation",
+        "POL-SEVERITY / Escalation rules"
+      ]
+    },
+    {
+      "id": "O10",
+      "category": "out_of_scope",
+      "split": "dev",
+      "question": "How do I scale the GraphQL federation gateway?",
+      "queries": [
+        "How do I scale the GraphQL federation gateway?"
+      ],
+      "latency_ms": [
+        1683.2701000093948
+      ],
+      "top_chunks": [
+        "SVC-DATASTORES / orders-db (PostgreSQL)",
+        "POL-PEAK-READINESS / Capacity",
+        "POL-CHANGE / Database and infrastructure changes",
+        "RB-003 / Mitigate",
+        "SVC-PAYMENTS / Dashboards"
+      ]
+    }
+  ],
+  "comparison": {
+    "metric": "recall@3",
+    "split": "test",
+    "n": 32,
+    "base": 0.625,
+    "new": 0.671875,
+    "abs_diff": 0.046875,
+    "rel_diff": 0.075,
+    "ci95": [
+      -0.09375,
+      0.203125
+    ],
+    "improved": 6,
+    "worse": 5,
+    "baseline_label": "baseline"
+  }
+}

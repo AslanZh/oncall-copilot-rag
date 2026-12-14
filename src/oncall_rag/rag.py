@@ -10,6 +10,7 @@ from .config import Settings, get_settings
 from .db import SearchHit
 from .embeddings import EmbeddingClient, get_embedding_client
 from .llm import LLMClient, Message
+from .rerank import rerank, rrf_merge
 
 SYSTEM_PROMPT = """You are OnCall Copilot, an incident-response assistant for the on-call engineers of ShopWave, an e-commerce platform.
 
@@ -73,8 +74,25 @@ class RagPipeline:
         k = k or self.settings.top_k
         min_score = self.settings.min_score if min_score is None else min_score
         vector = self.embedder.embed_query(query)
+        strategy = self.settings.retrieval_strategy
+        rerank_model = self.settings.rerank_model
+        # With re-ranking, the first stage returns a larger candidate pool and the cross-encoder picks the top k.
+        first_k = max(k, self.settings.rerank_candidates) if rerank_model else k
         with db.connect(self.settings.database_url) as conn:
-            hits = db.search(conn, vector, k=k, doc_types=doc_types, services=services)
+            if strategy == "dense":
+                hits = db.search(conn, vector, k=first_k, doc_types=doc_types, services=services)
+            elif strategy == "hybrid":
+                hits = db.search_hybrid(conn, query, vector, k=first_k,
+                                        candidates=max(first_k, self.settings.hybrid_candidates),
+                                        rrf_k=self.settings.rrf_k, doc_types=doc_types, services=services)
+            else:
+                raise ValueError(f"Unknown RETRIEVAL_STRATEGY '{strategy}'. Use 'dense' or 'hybrid'.")
+        if rerank_model:
+            s = self.settings
+            reranked = rerank(query, hits, rerank_model, len(hits), with_annotations=s.rerank_annotations)
+            # Fusion keeps the first-stage signal (which includes the enriched index) instead of trusting
+            # the general-domain cross-encoder alone.
+            hits = rrf_merge([reranked, hits], k, s.rrf_k) if s.rerank_fusion else reranked[:k]
         return [h for h in hits if h.score >= min_score]
 
     def condense_query(self, question: str, history: Sequence[Message]) -> str:

@@ -1,4 +1,4 @@
-"""PostgreSQL + pgvector storage: schema management, upserts and vector similarity search."""
+﻿"""PostgreSQL + pgvector storage: schema management, upserts and vector similarity search."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -23,6 +23,7 @@ class SearchHit:
     heading: str
     content: str
     score: float  # cosine similarity in [-1, 1]
+    annotations: str = ""  # generated questions the chunk answers, if the index was built with ENRICH_CHUNKS
 
 
 def connect(database_url: str) -> psycopg.Connection:
@@ -78,6 +79,12 @@ def init_schema(conn: psycopg.Connection, embedding_model: str, dim: int) -> Non
             )""")
         conn.execute("CREATE INDEX IF NOT EXISTS chunks_embedding_hnsw ON chunks "
                      "USING hnsw (embedding vector_cosine_ops)")
+        # Lexical index for hybrid search. Built from the same text that is embedded (contextual header with
+        # title, tags and section + chunk body), so alert names and flags in tags are searchable too.
+        # Added with IF NOT EXISTS so older databases upgrade in place; fill it with `ingest.py --force`.
+        conn.execute("ALTER TABLE chunks ADD COLUMN IF NOT EXISTS fts tsvector")
+        conn.execute("ALTER TABLE chunks ADD COLUMN IF NOT EXISTS annotations text NOT NULL DEFAULT ''")
+        conn.execute("CREATE INDEX IF NOT EXISTS chunks_fts_gin ON chunks USING gin (fts)")
         conn.execute("CREATE INDEX IF NOT EXISTS documents_services_gin ON documents USING gin (services)")
         conn.execute("CREATE INDEX IF NOT EXISTS documents_doc_type ON documents (doc_type)")
         for key, value in (("embedding_model", embedding_model), ("embedding_dim", str(dim))):
@@ -103,9 +110,10 @@ def replace_document(conn: psycopg.Connection, doc: SourceDocument, chunks: Sequ
         )
         with conn.cursor() as cur:
             cur.executemany(
-                "INSERT INTO chunks (doc_id, chunk_index, heading, content, embedding) VALUES (%s, %s, %s, %s, %s)",
-                [(c.doc_id, c.chunk_index, c.heading, c.content, np.asarray(v, dtype=np.float32))
-                 for c, v in zip(chunks, vectors)],
+                "INSERT INTO chunks (doc_id, chunk_index, heading, content, embedding, fts, annotations) "
+                "VALUES (%s, %s, %s, %s, %s, to_tsvector('english', %s), %s)",
+                [(c.doc_id, c.chunk_index, c.heading, c.content, np.asarray(v, dtype=np.float32), c.embed_text,
+                  c.annotations) for c, v in zip(chunks, vectors)],
             )
 
 
@@ -115,20 +123,29 @@ def delete_documents(conn: psycopg.Connection, ids: Iterable[str]) -> None:
         conn.execute("DELETE FROM documents WHERE id = ANY(%s::text[])", (ids,))
 
 
-def search(conn: psycopg.Connection, query_vector: Sequence[float], k: int = 5,
-           doc_types: Sequence[str] | None = None, services: Sequence[str] | None = None) -> list[SearchHit]:
-    """Top-k chunks by cosine similarity, optionally filtered by document metadata."""
-    where, params = [], {"vec": np.asarray(query_vector, dtype=np.float32), "k": k}
+_HIT_COLUMNS = """c.id, d.id, d.title, d.doc_type, d.services, d.severity, d.source_path,
+               c.heading, c.content, 1 - (c.embedding <=> %(vec)s) AS score, c.annotations"""
+
+
+def _metadata_filters(params: dict, doc_types: Sequence[str] | None, services: Sequence[str] | None) -> list[str]:
+    where = []
     if doc_types:
         where.append("d.doc_type = ANY(%(doc_types)s::text[])")
         params["doc_types"] = list(doc_types)
     if services:
         where.append("d.services && %(services)s::text[]")
         params["services"] = list(services)
+    return where
+
+
+def search(conn: psycopg.Connection, query_vector: Sequence[float], k: int = 5,
+           doc_types: Sequence[str] | None = None, services: Sequence[str] | None = None) -> list[SearchHit]:
+    """Top-k chunks by cosine similarity, optionally filtered by document metadata."""
+    params = {"vec": np.asarray(query_vector, dtype=np.float32), "k": k}
+    where = _metadata_filters(params, doc_types, services)
     where_sql = f"WHERE {' AND '.join(where)}" if where else ""
     sql = f"""
-        SELECT c.id, d.id, d.title, d.doc_type, d.services, d.severity, d.source_path,
-               c.heading, c.content, 1 - (c.embedding <=> %(vec)s) AS score
+        SELECT {_HIT_COLUMNS}
         FROM chunks c JOIN documents d ON d.id = c.doc_id
         {where_sql}
         ORDER BY c.embedding <=> %(vec)s
@@ -136,7 +153,45 @@ def search(conn: psycopg.Connection, query_vector: Sequence[float], k: int = 5,
     with conn.transaction():
         conn.execute("SET LOCAL hnsw.ef_search = 100")
         rows = conn.execute(sql, params).fetchall()
-    return [SearchHit(*row[:-1], score=float(row[-1])) for row in rows]
+    return [SearchHit(*row[:9], score=float(row[9]), annotations=row[10]) for row in rows]
+
+
+def search_fulltext(conn: psycopg.Connection, query_text: str, query_vector: Sequence[float], k: int = 5,
+                    doc_types: Sequence[str] | None = None,
+                    services: Sequence[str] | None = None) -> list[SearchHit]:
+    """Top-k chunks by PostgreSQL full-text rank.
+
+    The query is OR-ed term by term (plainto_tsquery ANDs every word, which is far too strict for
+    natural-language questions); ts_rank_cd then prefers chunks matching more terms, closer together.
+    `score` is still the cosine similarity, so min-score filtering and the UI mean the same thing.
+    """
+    params = {"vec": np.asarray(query_vector, dtype=np.float32), "k": k, "text": query_text}
+    where = ["c.fts @@ q.query"] + _metadata_filters(params, doc_types, services)
+    sql = f"""
+        SELECT {_HIT_COLUMNS}
+        FROM chunks c JOIN documents d ON d.id = c.doc_id,
+             (SELECT replace(plainto_tsquery('english', %(text)s)::text, ' & ', ' | ')::tsquery AS query) q
+        WHERE {' AND '.join(where)}
+        ORDER BY ts_rank_cd(c.fts, q.query, 1) DESC, c.id
+        LIMIT %(k)s"""
+    rows = conn.execute(sql, params).fetchall()
+    return [SearchHit(*row[:9], score=float(row[9]), annotations=row[10]) for row in rows]
+
+
+def search_hybrid(conn: psycopg.Connection, query_text: str, query_vector: Sequence[float], k: int = 5,
+                  candidates: int = 20, rrf_k: int = 60, doc_types: Sequence[str] | None = None,
+                  services: Sequence[str] | None = None) -> list[SearchHit]:
+    """Dense + full-text candidates merged with Reciprocal Rank Fusion: score = sum of 1 / (rrf_k + rank)."""
+    ranked_lists = (
+        search(conn, query_vector, k=candidates, doc_types=doc_types, services=services),
+        search_fulltext(conn, query_text, query_vector, k=candidates, doc_types=doc_types, services=services),
+    )
+    fused: dict[int, list] = {}
+    for ranked in ranked_lists:
+        for rank, hit in enumerate(ranked, 1):
+            entry = fused.setdefault(hit.chunk_id, [hit, 0.0])
+            entry[1] += 1.0 / (rrf_k + rank)
+    return [hit for hit, _ in sorted(fused.values(), key=lambda e: e[1], reverse=True)][:k]
 
 
 def stats(conn: psycopg.Connection) -> dict:

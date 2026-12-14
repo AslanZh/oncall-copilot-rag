@@ -1,0 +1,118 @@
+     Dataset: C:\Users\a.zhubanov\Desktop\PROJECTS\EPAM\task-rag\data\raw      
+┌────────────────────┬────────────┬──────────────────────────┬────────┬───────┐
+│ id                 │ type       │ services                 │ chunks │ chars │
+├────────────────────┼────────────┼──────────────────────────┼────────┼───────┤
+│ POL-CHANGE         │ policy     │ all                      │ 4      │ 1574  │
+│ POL-PEAK-READINESS │ policy     │ checkout-api,            │ 5      │ 1698  │
+│                    │            │ payments-gateway,        │        │       │
+│                    │            │ orders-db, pgbouncer,    │        │       │
+│                    │            │ redis-cache, kafka,      │        │       │
+│                    │            │ catalog-search           │        │       │
+│ POL-POSTMORTEM     │ policy     │ all                      │ 5      │ 1305  │
+│ POL-SEVERITY       │ policy     │ all                      │ 4      │ 2194  │
+│ PM-2024-11         │ postmortem │ checkout-api, orders-db, │ 7      │ 2158  │
+│                    │            │ pgbouncer                │        │       │
+│ PM-2025-02         │ postmortem │ cdn-edge, edge-gateway   │ 5      │ 1836  │
+│ PM-2025-04         │ postmortem │ payments-gateway,        │ 5      │ 1596  │
+│                    │            │ checkout-api             │        │       │
+│ PM-2025-06         │ postmortem │ notification-service,    │ 5      │ 1459  │
+│                    │            │ kafka                    │        │       │
+│ PM-2026-03         │ postmortem │ catalog-search,          │ 5      │ 1829  │
+│                    │            │ elasticsearch, kafka     │        │       │
+│ PM-2026-08         │ postmortem │ auth-service,            │ 5      │ 1738  │
+│                    │            │ checkout-api,            │        │       │
+│                    │            │ edge-gateway             │        │       │
+│ RB-001             │ runbook    │ checkout-api,            │ 6      │ 1841  │
+│                    │            │ payments-gateway,        │        │       │
+│                    │            │ inventory-service,       │        │       │
+│                    │            │ orders-db                │        │       │
+│ RB-002             │ runbook    │ payments-gateway,        │ 6      │ 2053  │
+│                    │            │ checkout-api             │        │       │
+│ RB-003             │ runbook    │ orders-db, pgbouncer,    │ 5      │ 2156  │
+│                    │            │ checkout-api             │        │       │
+│ RB-004             │ runbook    │ redis-cache,             │ 5      │ 1661  │
+│                    │            │ checkout-api,            │        │       │
+│                    │            │ catalog-search           │        │       │
+│ RB-005             │ runbook    │ notification-service,    │ 5      │ 2096  │
+│                    │            │ kafka                    │        │       │
+│ RB-006             │ runbook    │ catalog-search,          │ 4      │ 1881  │
+│                    │            │ elasticsearch            │        │       │
+│ RB-007             │ runbook    │ auth-service,            │ 6      │ 1811  │
+│                    │            │ checkout-api,            │        │       │
+│                    │            │ edge-gateway             │        │       │
+│ RB-008             │ runbook    │ kubernetes,              │ 4      │ 1756  │
+│                    │            │ checkout-api,            │        │       │
+│                    │            │ payments-gateway,        │        │       │
+│                    │            │ catalog-search,          │        │       │
+│                    │            │ notification-service     │        │       │
+│ RB-009             │ runbook    │ edge-gateway, cdn-edge,  │ 5      │ 1713  │
+│                    │            │ cert-manager             │        │       │
+│ RB-010             │ runbook    │ argocd, kubernetes,      │ 5      │ 1455  │
+│                    │            │ checkout-api,            │        │       │
+│                    │            │ payments-gateway,        │        │       │
+│                    │            │ catalog-search,          │        │       │
+│                    │            │ notification-service,    │        │       │
+│                    │            │ auth-service             │        │       │
+│ SVC-SEARCH         │ service    │ catalog-search,          │ 5      │ 1469  │
+│                    │            │ elasticsearch            │        │       │
+│ SVC-CHECKOUT       │ service    │ checkout-api             │ 7      │ 2350  │
+│ SVC-DATASTORES     │ service    │ orders-db, pgbouncer,    │ 5      │ 1864  │
+│                    │            │ redis-cache, kafka       │        │       │
+│ SVC-IDENTITY-NOTIF │ service    │ auth-service,            │ 2      │ 1454  │
+│                    │            │ notification-service     │        │       │
+│ SVC-PAYMENTS       │ service    │ payments-gateway         │ 6      │ 1764  │
+└────────────────────┴────────────┴──────────────────────────┴────────┴───────┘
+25 documents -> 126 chunks
+Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+C:\Users\a.zhubanov\Desktop\PROJECTS\EPAM\task-rag\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\a.zhubanov\AppData\Local\Temp\fastembed_cache. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+C:\Users\a.zhubanov\Desktop\PROJECTS\EPAM\task-rag\.venv\Lib\site-packages\huggingface_hub\file_download.py:149: UserWarning: `huggingface_hub` cache-system uses symlinks by default to efficiently store duplicated files but your machine does not support them in C:\Users\a.zhubanov\AppData\Local\Temp\fastembed_cache\models--mixedbread-ai--mxbai-embed-large-v1. Caching files will still work but in a degraded version that might require more space on your disk. This warning can be disabled by setting the `HF_HUB_DISABLE_SYMLINKS_WARNING` environment variable. For more details, see https://huggingface.co/docs/huggingface_hub/how-to-cache#limitations.
+To support symlinks on Windows, you either need to activate Developer Mode or to run Python as an administrator. In order to activate developer mode, see this article: https://docs.microsoft.com/en-us/windows/apps/get-started/enable-your-device-for-development
+  warnings.warn(message)
+Fetching 5 files:  20%|██        | 1/5 [00:00<00:01,  2.18it/s]Fetching 5 files:  80%|████████  | 4/5 [00:00<00:00,  6.84it/s]Fetching 5 files: 100%|██████████| 5/5 [05:06<00:00, 85.16s/it]Fetching 5 files: 100%|██████████| 5/5 [05:06<00:00, 61.21s/it]
+Embedding model: mixedbread-ai/mxbai-embed-large-v1 (1024-d), DB: 
+localhost:5433/oncall_rag
+Schema dropped.
+Unchanged: 0, to embed: 25, removed: 0
+Enriching chunks with 5 generated questions each (LLM gemma2:2b, cache 
+questions.json)
+  ✓ POL-CHANGE      4 chunks  Production change policy and change freezes
+  ✓ POL-PEAK-READINESS  5 chunks  Peak event readiness checklist
+  ✓ POL-POSTMORTEM  5 chunks  Postmortem process
+  ✓ POL-SEVERITY    4 chunks  Incident severity levels, roles and escalation
+  ✓ PM-2024-11      7 chunks  Postmortem: Black Friday 2024 checkout outage 
+(PgBouncer pool exhaustion)
+  ✓ PM-2025-02      5 chunks  Postmortem: expired CDN TLS certificate took 
+www.shopwave.com down
+  ✓ PM-2025-04      5 chunks  Postmortem: Stripe degradation and a failover 
+that routed nothing
+  ✓ PM-2025-06      5 chunks  Postmortem: customers received duplicate order 
+confirmation emails
+  ✓ PM-2026-03      5 chunks  Postmortem: search showed stale prices after a 
+full reindex
+  ✓ PM-2026-08      5 chunks  Postmortem: logins and checkout failed after JWT 
+signing key rotation
+  ✓ RB-001          6 chunks  checkout-api high 5xx error rate
+  ✓ RB-002          6 chunks  Fail over card payments from Stripe to Adyen
+  ✓ RB-003          5 chunks  orders-db connection pool exhaustion (PgBouncer)
+  ✓ RB-004          5 chunks  redis-cache memory pressure and high evictions
+  ✓ RB-005          5 chunks  Kafka consumer lag on notification-service 
+(delayed emails)
+  ✓ RB-006          4 chunks  Elasticsearch es-catalog-prod cluster yellow or 
+red
+  ✓ RB-007          6 chunks  Spike of 401 errors - JWT signature validation 
+failures
+  ✓ RB-008          4 chunks  Pods in CrashLoopBackOff or OOMKilled
+  ✓ RB-009          5 chunks  TLS certificate expiring or expired
+  ✓ RB-010          5 chunks  Roll back a bad deployment with Argo CD
+  ✓ SVC-SEARCH      5 chunks  catalog-search service overview
+  ✓ SVC-CHECKOUT    7 chunks  checkout-api service overview
+  ✓ SVC-DATASTORES  5 chunks  Shared data stores - orders-db, PgBouncer, 
+redis-cache, Kafka
+  ✓ SVC-IDENTITY-NOTIF  2 chunks  auth-service and notification-service 
+overview
+  ✓ SVC-PAYMENTS    6 chunks  payments-gateway service overview
+Done in 106.8s
+DB now holds 25 documents / 126 chunks {'policy': 4, 'postmortem': 6, 
+'runbook': 10, 'service': 5}

@@ -29,6 +29,7 @@ class Settings:
     llm_provider: str = field(default_factory=lambda: _env("LLM_PROVIDER", "dial"))
     llm_model: str = field(default_factory=lambda: _env("LLM_MODEL", "gpt-4o-mini-2024-07-18"))
     llm_temperature: float = field(default_factory=lambda: float(_env("LLM_TEMPERATURE", "0.1")))
+    llm_timeout: float = field(default_factory=lambda: float(_env("LLM_TIMEOUT", "60")))  # seconds; raise for CPU-only local models
     llm_max_tokens: int = field(default_factory=lambda: int(_env("LLM_MAX_TOKENS", "900")))
 
     # --- Embeddings -------------------------------------------------------
@@ -54,9 +55,23 @@ class Settings:
     # --- Retrieval / chunking --------------------------------------------
     top_k: int = field(default_factory=lambda: int(_env("TOP_K", "5")))
     min_score: float = field(default_factory=lambda: float(_env("MIN_SCORE", "0.2")))
+    # dense: vector search only. hybrid: vector + PostgreSQL full-text search merged with Reciprocal Rank Fusion.
+    retrieval_strategy: str = field(default_factory=lambda: _env("RETRIEVAL_STRATEGY", "dense").lower())
+    hybrid_candidates: int = field(default_factory=lambda: int(_env("HYBRID_CANDIDATES", "20")))
+    rrf_k: int = field(default_factory=lambda: int(_env("RRF_K", "60")))
+    # Optional second stage: a cross-encoder re-orders the top RERANK_CANDIDATES chunks. Empty = off.
+    rerank_model: str | None = field(default_factory=lambda: _env("RERANK_MODEL"))
+    rerank_candidates: int = field(default_factory=lambda: int(_env("RERANK_CANDIDATES", "20")))
+    rerank_annotations: bool = field(default_factory=lambda: _env_bool("RERANK_ANNOTATIONS", False))
+    rerank_fusion: bool = field(default_factory=lambda: _env_bool("RERANK_FUSION", False))
     chunk_max_chars: int = field(default_factory=lambda: int(_env("CHUNK_MAX_CHARS", "1200")))
     chunk_overlap_chars: int = field(default_factory=lambda: int(_env("CHUNK_OVERLAP_CHARS", "150")))
     data_dir: Path = field(default_factory=lambda: Path(_env("DATA_DIR", str(PROJECT_ROOT / "data" / "raw"))))
+    # Chunk enrichment (doc2query): at ingest time the LLM adds questions each chunk answers to the indexed text.
+    enrich_chunks: bool = field(default_factory=lambda: _env_bool("ENRICH_CHUNKS", False))
+    enrich_questions: int = field(default_factory=lambda: int(_env("ENRICH_QUESTIONS", "5")))
+    enrich_cache: Path = field(default_factory=lambda: Path(
+        _env("ENRICH_CACHE", str(PROJECT_ROOT / "data" / "enrichment" / "questions.json"))))
 
 
 def get_settings() -> Settings:

@@ -21,6 +21,8 @@ from oncall_rag import db  # noqa: E402
 from oncall_rag.chunking import chunk_document, load_corpus  # noqa: E402
 from oncall_rag.config import get_settings  # noqa: E402
 from oncall_rag.embeddings import get_embedding_client  # noqa: E402
+from oncall_rag.enrich import QuestionCache, enrich_chunks  # noqa: E402
+from oncall_rag.llm import LLMClient  # noqa: E402
 
 console = Console()
 
@@ -65,8 +67,17 @@ def main() -> int:
         console.print(f"Unchanged: {len(docs) - len(todo)}, to embed: {len(todo)}, removed: {len(stale)}")
 
         started = time.perf_counter()
+        llm = cache = None
+        if settings.enrich_chunks and todo:
+            llm, cache = LLMClient(settings), QuestionCache(settings.enrich_cache)
+            console.print(f"Enriching chunks with {settings.enrich_questions} generated questions each "
+                          f"(LLM [cyan]{llm.model}[/cyan], cache {settings.enrich_cache.name})")
         for doc in todo:
             chunks = chunked[doc.id]
+            if llm:
+                chunks, generated = enrich_chunks(doc, chunks, llm, cache, settings.enrich_questions)
+                if generated:
+                    cache.save()
             vectors = embedder.embed([c.embed_text for c in chunks], kind="document")
             db.replace_document(conn, doc, chunks, vectors)
             console.print(f"  [green]✓[/green] {doc.id:<14} {len(chunks):>2} chunks  {doc.title}")

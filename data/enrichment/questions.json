@@ -1,0 +1,1379 @@
+{
+ "02743c3605aa71bbb5504afe": {
+  "doc_id": "PM-2026-08",
+  "questions": [
+   "auth failures after key rotation",
+   "what happened after key rotation",
+   "what's the timeline of the issue",
+   "what's the impact of key rotation",
+   "when did the edge-gateway fail?"
+  ],
+  "section": "Timeline (UTC)"
+ },
+ "03b8824b8242f4b0545fee5f": {
+  "doc_id": "PM-2024-11",
+  "questions": [
+   "PgBouncer pool capacity issue",
+   "What's the impact of HPA scaling on connection tier?",
+   "Why was connection tier not scaled?",
+   "How did the PGBouncer pool size impact traffic?",
+   "Scaling issues with connection tier and PGBouncer"
+  ],
+  "section": "Root cause"
+ },
+ "067192988986fb12596580ae": {
+  "doc_id": "POL-SEVERITY",
+  "questions": [
+   "What's the escalation path for a page on the customer-facing site?",
+   "How long does a SEV1 incident need to last before the IC needs to notify the VP Engineering?",
+   "What happens if a SEV1 incident lasts longer than 60 minutes?",
+   "How do I escalate a suspected security incident?",
+   "What's the escalation process for a page that's not loading?"
+  ],
+  "section": "Escalation rules"
+ },
+ "08072b44a8c915bc7a37263a": {
+  "doc_id": "RB-003",
+  "questions": [
+   "What happens if the platform-data-primary page is down?",
+   "How do I escalate a database issue?",
+   "Help, DB pool is exhausted.",
+   "What's the escalation process for pgBouncer issues?",
+   "Can I get help with the database on-call DBA?"
+  ],
+  "section": "Escalation"
+ },
+ "08f8d8984129725127d227de": {
+  "doc_id": "RB-002",
+  "questions": [
+   "Stripe errors on Grafana",
+   "What's the failover criteria?",
+   "Failover for Stripe issues only if...",
+   "How to check for Stripe issues?",
+   "Why not fail over for declines?"
+  ],
+  "section": "When to fail over"
+ },
+ "0b31555ec920080456fd26e4": {
+  "doc_id": "RB-005",
+  "questions": [
+   "customer emails late",
+   "what does delayed email notification mean",
+   "sev2 for password reset lag",
+   "how to handle delayed email notifications",
+   "customer impact of kafka lag"
+  ],
+  "section": "Customer impact"
+ },
+ "0d37b3a0a05a890bb5efca88": {
+  "doc_id": "RB-002",
+  "questions": [
+   "#inc-war-room failover",
+   "what does this section say about failover procedure",
+   "how do i enable failover in launchdarkly",
+   "what's the expected change in adyen auth volume after failover",
+   "when should i inform finance ops about failover"
+  ],
+  "section": "Failover procedure"
+ },
+ "10fe86cd7fbdcb2681e2f828": {
+  "doc_id": "PM-2024-11",
+  "questions": [
+   "checkout slow",
+   "what happened during black friday 2024",
+   "pgbouncer pool exhaustion what",
+   "impact of checkout outage",
+   "black friday 2024 outage details"
+  ],
+  "section": "Overview"
+ },
+ "15ab7f71abe81923fb765d78": {
+  "doc_id": "RB-009",
+  "questions": [
+   "Customer reports certificate issues",
+   "What does \"CertificateExpiringSoon\" mean?",
+   "How do I handle a certificate expiry?",
+   "What's the difference between `CertificateExpiringSoon` and `CertificateExpired`?",
+   "Help, certificate expired!"
+  ],
+  "section": "Overview"
+ },
+ "1a2952e3219bb5b7d547bfe6": {
+  "doc_id": "RB-001",
+  "questions": [
+   "What's the threshold for a high error rate?",
+   "How do I know if the checkout is having issues?",
+   "5xx rate spike, what's the impact?",
+   "What's the definition of a high error rate?",
+   "What's the alert name for high error rate?"
+  ],
+  "section": "Overview"
+ },
+ "1aaf896967a344bacb67810e": {
+  "doc_id": "RB-005",
+  "questions": [
+   "throughput problem",
+   "what is the mitigation strategy for kafka consumer lag",
+   "how do i deal with a high number of emails in the notification service",
+   "how do i reduce the lag in the notification service",
+   "how do i restart the notification service"
+  ],
+  "section": "Mitigate"
+ },
+ "1b612424fb612297dec1f2e1": {
+  "doc_id": "SVC-SEARCH",
+  "questions": [
+   "What's the catalog search service's data source?",
+   "How does catalog-search index data?",
+   "Show me the catalog-search pipeline flow.",
+   "What's the catalog-search service's role in product search?",
+   "What's the catalog-search service's impact on autocomplete?"
+  ],
+  "section": "Overview"
+ },
+ "1b61ded4bf2c3f390db39b50": {
+  "doc_id": "RB-009",
+  "questions": [
+   "Certificate expired on CDN",
+   "What does certificate inventory mean?",
+   "Help, cert-manager renewal failed",
+   "What's the status of the Shopwave.com certificate?",
+   "Who owns the Shopwave.com CDN certificate?"
+  ],
+  "section": "Certificate inventory"
+ },
+ "1bf36d65dba76930bbff7bf0": {
+  "doc_id": "RB-001",
+  "questions": [
+   "high 5xx error rate",
+   "what's the mitigation for high 5xx error rate",
+   "how do i handle high 5xx error rate",
+   "what's the process for a high 5xx error rate incident",
+   "how to enable degraded mode for checkout"
+  ],
+  "section": "Mitigation"
+ },
+ "1e03d53e872a60ef097426ae": {
+  "doc_id": "SVC-CHECKOUT",
+  "questions": [
+   "What's the impact of checkout-api downtime?",
+   "How much revenue is lost per minute of downtime?",
+   "What's the revenue impact of checkout-api downtime?",
+   "What's the criticality of checkout-api for ShopWave?",
+   "How much GMV is lost per minute of downtime?"
+  ],
+  "section": "Overview"
+ },
+ "1f5c696516d4426f22f3af98": {
+  "doc_id": "SVC-PAYMENTS",
+  "questions": [
+   "What's the nightly reconciliation process for failovers?",
+   "How long does a failover need to be to trigger a finance notification?",
+   "Why is there a cron job called `psp-reconciliation`?",
+   "When is the nightly reconciliation run?",
+   "What's the expected notification channel for finance about failovers?"
+  ],
+  "section": "Settlement and reconciliation"
+ },
+ "1fbe850379374994aa55b3a4": {
+  "doc_id": "SVC-CHECKOUT",
+  "questions": [
+   "What's the runtime environment for the checkout API?",
+   "How many replicas are there in the checkout API service?",
+   "What's the database connection limit for the checkout API?",
+   "How does the checkout API handle idempotency?",
+   "What's the Redis instance used for idempotency?"
+  ],
+  "section": "Architecture"
+ },
+ "216e2339c7c244c5fa10605b": {
+  "doc_id": "PM-2026-03",
+  "questions": [
+   "Prices showing stale after reindex",
+   "What's causing stale prices in search results?",
+   "Manual step missed updating write alias, causing stale prices",
+   "Why is search showing old prices?",
+   "Catalog reindex issue, stale prices after update"
+  ],
+  "section": "Summary"
+ },
+ "235122c4d58ece695307c70e": {
+  "doc_id": "SVC-CHECKOUT",
+  "questions": [
+   "What's the availability SLO for the checkout API?",
+   "How is latency measured for the checkout API?",
+   "What's the error budget for the checkout API?",
+   "How do I know if there's an issue with the checkout API?",
+   "What's the threshold for the alert `CheckoutHighErrorRate`?"
+  ],
+  "section": "SLOs"
+ },
+ "255c9229bfe693ebafacb9e4": {
+  "doc_id": "RB-007",
+  "questions": [
+   "What services are reporting failures in Grafana?",
+   "What does this section explain?",
+   "jwks-rotation job status?",
+   "How do I check the `kid` in a failing token?",
+   "Is the auth-service the culprit?"
+  ],
+  "section": "Diagnose"
+ },
+ "25db6da1ab3b735ac009b33d": {
+  "doc_id": "RB-009",
+  "questions": [
+   "What's the command to check the certificate status?",
+   "How do I troubleshoot a certificate issue?",
+   "Help, cert-manager certificates are failing.",
+   "What are the steps to check for certificate issues?",
+   "What's the difference between HTTP-01 and other challenges?"
+  ],
+  "section": "Diagnose"
+ },
+ "27f71e93f97925ba84cd1aa8": {
+  "doc_id": "RB-004",
+  "questions": [
+   "redis-shard-hot",
+   "how to diagnose redis memory pressure",
+   "what's the scan command for big keys",
+   "how to count keys without TTL",
+   "how to find big keys in redis"
+  ],
+  "section": "Diagnose"
+ },
+ "296ceeee119384e354895b45": {
+  "doc_id": "SVC-PAYMENTS",
+  "questions": [
+   "What's the authorisation success SLO?",
+   "How do I check for PSP errors?",
+   "What's the alert for when PSP errors exceed 5%?",
+   "What's the difference between a decline and an error?",
+   "How do I handle card declines?"
+  ],
+  "section": "SLOs and alerts"
+ },
+ "29e99c66d6b89e2be147ffda": {
+  "doc_id": "PM-2024-11",
+  "questions": [
+   "PgBouncer replicas not enough",
+   "What's the action plan for checkout outage?",
+   "Why did checkout API HPA cap to 60 replicas?",
+   "What's the runbook for handling PgBouncer under load?",
+   "What's the alert for clients waiting in PgBouncer?"
+  ],
+  "section": "Action items"
+ },
+ "30231e10b4ba5a2fdd83414a": {
+  "doc_id": "RB-002",
+  "questions": [
+   "Customers not able to use saved cards on Adyen",
+   "What's the impact of Stripe tokenization on Adyen payments?",
+   "Why are refunds going through Stripe?",
+   "How do we handle refunds from Adyen?",
+   "What's the conversion rate impact of saved card tokenization?"
+  ],
+  "section": "Known limitations"
+ },
+ "318840e52c77182abc73deca": {
+  "doc_id": "RB-009",
+  "questions": [
+   "CDN certificate expiring",
+   "What does this section cover?",
+   "Help, certificate expired",
+   "How do I check for certificate expiry?"
+  ],
+  "section": "Prevention"
+ },
+ "342d0c0ae30a9fb8edd025a4": {
+  "doc_id": "POL-PEAK-READINESS",
+  "questions": [
+   "checkout-api scaling",
+   "capacity planning for peak event",
+   "what does max replicas mean",
+   "how many connections to db",
+   "redis memory usage"
+  ],
+  "section": "Capacity"
+ },
+ "3651990682124d833ea60a92": {
+  "doc_id": "RB-001",
+  "questions": [
+   "checkout api 5xx rate",
+   "what's the 5xx rate threshold",
+   "5xx rate back to normal?",
+   "how long has the 5xx rate been low?",
+   "what's the 5xx rate trend?"
+  ],
+  "section": "Verification"
+ },
+ "36e0fe0d44e3e6e5be37371f": {
+  "doc_id": "SVC-IDENTITY-NOTIF",
+  "questions": [
+   "What's the notification service's delivery SLO?",
+   "How does the notification service handle duplicates?",
+   "What's the notification service's SendGrid rate limit?",
+   "Who owns the notification service and what's their schedule?",
+   "What's the Kafka topic for the notification service and how many partitions?"
+  ],
+  "section": "notification-service"
+ },
+ "37d9253e07975971d96a3472": {
+  "doc_id": "POL-PEAK-READINESS",
+  "questions": [
+   "email batches start time",
+   "black friday 2026 pg bouncer scaling",
+   "pg bouncer scaling details",
+   "when do email batches start",
+   "what's the pg bouncer scaling schedule"
+  ],
+  "section": "Black Friday 2026 specifics"
+ },
+ "3846ce46830ec9558b386c74": {
+  "doc_id": "POL-SEVERITY",
+  "questions": [
+   "What's the role of the incident commander?",
+   "What's the difference between SEV1 and SEV2?",
+   "Who's responsible for updating the status page?",
+   "What's the escalation path for incident severity levels?",
+   "What are the responsibilities of subject matter experts?"
+  ],
+  "section": "Roles"
+ },
+ "405a83f8c7bcfd90364ed2cd": {
+  "doc_id": "SVC-PAYMENTS",
+  "questions": [
+   "What's the role of payments-gateway in the checkout flow?",
+   "How does payments-gateway handle payment authorization, capture, and refunds?",
+   "What's the purpose of payments-gateway in terms of abstraction?",
+   "How does payments-gateway interact with external PSPs?",
+   "What's the impact of payments-gateway on checkout-api?"
+  ],
+  "section": "Overview"
+ },
+ "423ebd2446d2dd059d6098cf": {
+  "doc_id": "RB-006",
+  "questions": [
+   "health and indices affected",
+   "what's the allocation explain for es-catalog-prod",
+   "disk usage per node",
+   "how do i know if shards are unassigned",
+   "what's the high watermark and flood stage"
+  ],
+  "section": "Diagnose"
+ },
+ "42f5598be61bcfeb5989ab8f": {
+  "doc_id": "SVC-SEARCH",
+  "questions": [
+   "Search is down",
+   "What does SLO for catalog search mean?",
+   "Search latency is high, what's the max?",
+   "How long does it take for price/stock changes to show in search?",
+   "What's the alert for index lag?"
+  ],
+  "section": "SLOs"
+ },
+ "4401a164bbfa62e275d63c00": {
+  "doc_id": "RB-008",
+  "questions": [
+   "kubectl get pods -l app=my-service describe pod my-service | grep -A5 \"Last State",
+   "What does OOMKilled mean?",
+   "pod logs --previous --tail=200",
+   "What are the common reasons for pods crashing?"
+  ],
+  "section": "Diagnose"
+ },
+ "48b5636e6d8319984af4ce04": {
+  "doc_id": "RB-007",
+  "questions": [
+   "JWT validation failing",
+   "What's the cause of 401 errors?",
+   "JWT key rotation when?",
+   "401 errors after 09:00 UTC on a Tuesday",
+   "Is it key rotation causing this?"
+  ],
+  "section": "Most likely cause: signing key rotation"
+ },
+ "4913b5b03e01261ccfbd0448": {
+  "doc_id": "SVC-DATASTORES",
+  "questions": [
+   "Kafka cluster status",
+   "What's the Kafka consumer lag dashboard?",
+   "Kafka lag in orders.created topic",
+   "How many brokers are in the Kafka cluster?",
+   "What's the replication factor for the Kafka cluster?"
+  ],
+  "section": "Kafka"
+ },
+ "4934ad8c7b509ea323498905": {
+  "doc_id": "SVC-CHECKOUT",
+  "questions": [
+   "What happens if payments-gateway fails?",
+   "What does this section mean about inventory-service?",
+   "What's the failure behavior for orders-db?",
+   "How does redis-cache impact checkout performance?",
+   "What's the impact of auth-service failure on checkout?"
+  ],
+  "section": "Dependencies"
+ },
+ "4a3ac627ecde3b4769fd79e3": {
+  "doc_id": "POL-POSTMORTEM",
+  "questions": [
+   "when do postmortems happen",
+   "what are the criteria for a postmortem",
+   "postmortem req criteria",
+   "sevi incident postmortem",
+   "postmortem for high error budget incidents"
+  ],
+  "section": "When a postmortem is required"
+ },
+ "4ac270469f9ed8e203abaca7": {
+  "doc_id": "PM-2025-02",
+  "questions": [
+   "www.shopwave.com down",
+   "What's the certificate renewal process?",
+   "Why wasn't there an alert for expired cert?",
+   "Who's responsible for certificate renewal?",
+   "How do we improve monitoring for expired certificates?"
+  ],
+  "section": "Summary"
+ },
+ "4d74b8637531a7e460cad81b": {
+  "doc_id": "SVC-CHECKOUT",
+  "questions": [
+   "What's the Grafana dashboard for checkout performance?",
+   "How do I access the logs for the checkout API?",
+   "Show me the Kibana index for checkout logs.",
+   "What's the service name for the checkout API traces?",
+   "Where's the info on the checkout API's performance?"
+  ],
+  "section": "Dashboards and logs"
+ },
+ "4da90899e9909ea127ba05a5": {
+  "doc_id": "RB-005",
+  "questions": [
+   "kafka consumer lag growing",
+   "what does kafka consumer lag mean",
+   "how to diagnose rebalance storm",
+   "what does sendgrid 429 mean in logs",
+   "logs for notification-service"
+  ],
+  "section": "Diagnose"
+ },
+ "500def553369786cc57e0245": {
+  "doc_id": "POL-CHANGE",
+  "questions": [
+   "how do i handle an emergency change for a security vulnerability",
+   "what are the requirements for an emergency change",
+   "what is the process for making an emergency change",
+   "what is the difference between an emergency change and a feature-flag change",
+   "emergency change approval process"
+  ],
+  "section": "Emergency changes"
+ },
+ "50b3210d4fce8223f58f5c4b": {
+  "doc_id": "RB-006",
+  "questions": [
+   "Cluster status: yellow",
+   "What does this section mean?",
+   "Catalog index lag high, search p95 below 250ms",
+   "Help, cluster is yellow",
+   "Why is the cluster yellow?"
+  ],
+  "section": "Verify"
+ },
+ "52823faa01a9c69c6c4d220a": {
+  "doc_id": "RB-007",
+  "questions": [
+   "JWT signature validation failures",
+   "What does this section cover?",
+   "401s spike, what's the next step?",
+   "Help, 401s are up, what's the root cause?"
+  ],
+  "section": "Verify"
+ },
+ "5b1b7ba5a4a82e2e671bb469": {
+  "doc_id": "PM-2025-04",
+  "questions": [
+   "customers experiencing payment failures",
+   "what does SEV1 mean in this context?",
+   "payment failures, 42% down, what happened?",
+   "how many users were impacted?",
+   "what was the impact on specific payment methods?"
+  ],
+  "section": "Overview"
+ },
+ "5d320b1ce4c5f2d756929210": {
+  "doc_id": "PM-2024-11",
+  "questions": [
+   "customers experiencing checkout issues",
+   "what's the impact on orders?",
+   "ok, pgBouncer pool exhaustion, what's the impact?",
+   "how did the outage affect order processing?",
+   "what about order fulfillment?"
+  ],
+  "section": "What went well"
+ },
+ "5e827970d73eed874837d6d6": {
+  "doc_id": "RB-006",
+  "questions": [
+   "ESClusterYellow alerts",
+   "What does ESClusterYellow mean?",
+   "Any issues with search functionality?",
+   "What's the difference between red and yellow?",
+   "Help, cluster is red."
+  ],
+  "section": "Overview"
+ },
+ "5ee0aa822061e39aea9d9fa1": {
+  "doc_id": "RB-007",
+  "questions": [
+   "401 errors, JWT validation failing",
+   "What does PM-2026-08 cover?",
+   "JWT sig validation failing, need help",
+   "Help with 401 errors, JWT validation",
+   "Spike of 401 errors, what's the root cause?"
+  ],
+  "section": "Related"
+ },
+ "5f3772980bffaa2c3e54b423": {
+  "doc_id": "RB-007",
+  "questions": [
+   "What's the customer impact of 401 errors with JWT signature validation failures?",
+   "What does the `AuthValidationFailures` alert mean?",
+   "Why are we seeing 401 errors with JWT signature validation failures?",
+   "How do we handle JWT signature validation failures?",
+   "What's the threshold for `AuthValidationFailures` alert?"
+  ],
+  "section": "Overview"
+ },
+ "5f5d0a82bd5c733aa2eebfca": {
+  "doc_id": "RB-010",
+  "questions": [
+   "What's the process for rolling back a deployment?",
+   "How do I roll back a deployment in Argo CD?",
+   "Can I roll back a deployment if there's an issue after deployment?",
+   "What's the recommended first step when there's an issue after deployment?",
+   "How do I revert a deployment using Argo CD?"
+  ],
+  "section": "Overview"
+ },
+ "60d1ea71012c3cd764269919": {
+  "doc_id": "POL-PEAK-READINESS",
+  "questions": [
+   "load test 5x normal traffic",
+   "what does load test 5x normal traffic mean",
+   "when is load test at 5x normal traffic needed",
+   "how do i know if load test passed",
+   "what's the PSP failover drill"
+  ],
+  "section": "Load testing"
+ },
+ "656e157146147a76f091bf08": {
+  "doc_id": "PM-2024-11",
+  "questions": [
+   "Customers experiencing slow checkout.",
+   "What's the impact of PgBouncer pool exhaustion on checkout?",
+   "PgBouncer restart issue, what's the root cause?",
+   "Runbook for restarting PgBouncer under load?",
+   "Need to understand restart process impact."
+  ],
+  "section": "What went wrong"
+ },
+ "670015b7bbb818a0ad926864": {
+  "doc_id": "SVC-PAYMENTS",
+  "questions": [
+   "What's the runtime control mechanism for routing payments?",
+   "How many replicas are there in the `payments` namespace?",
+   "What's the default PSP for card payments?",
+   "What's the role of LaunchDarkly in routing payments?",
+   "How is the circuit breaker configured for each PSP?"
+  ],
+  "section": "Architecture"
+ },
+ "69ab86b1cc80939a95d516db": {
+  "doc_id": "PM-2025-06",
+  "questions": [
+   "duplicate order emails",
+   "what's the action for duplicate order emails",
+   "what's the status of the action items",
+   "what's the impact of the duplicate order emails",
+   "what's the solution for duplicate order emails"
+  ],
+  "section": "Action items"
+ },
+ "6af750ac862233aebf51c026": {
+  "doc_id": "PM-2026-03",
+  "questions": [
+   "search prices stale after reindex",
+   "what's the impact of stale prices on checkout",
+   "why are prices showing old values in search results",
+   "how long did the stale prices persist?",
+   "what's the correlation between price changes and cart abandonment?"
+  ],
+  "section": "Overview"
+ },
+ "6b627fc3445d6ec93a89e81a": {
+  "doc_id": "RB-002",
+  "questions": [
+   "Stripe errors still happening",
+   "What's the failover process?",
+   "How do I disable failover?",
+   "When should I disable failover?",
+   "Failover steps for Stripe issues"
+  ],
+  "section": "Failback"
+ },
+ "6e14bbd1247e49f245f815b3": {
+  "doc_id": "PM-2026-03",
+  "questions": [
+   "Prices showing stale after search",
+   "What's causing stale prices after reindex?",
+   "Why are prices showing stale?",
+   "indexer wrote to wrong index",
+   "freshness check failed"
+  ],
+  "section": "Detection gap"
+ },
+ "7085e9181a71d5b15ea55e54": {
+  "doc_id": "PM-2026-03",
+  "questions": [
+   "search results showing stale prices",
+   "what does this section mean about search index issues?",
+   "how do i roll back search to previous index version?",
+   "what's the process for rolling back search to previous index version?",
+   "how do i fix stale prices after reindex?"
+  ],
+  "section": "Mitigation"
+ },
+ "70c041e1f3eb4b7e5de9f00b": {
+  "doc_id": "PM-2025-06",
+  "questions": [
+   "duplicate order confirmations",
+   "what caused duplicate order confirmations",
+   "how many customers got duplicate order confirmations",
+   "what's the impact of duplicate order confirmations",
+   "sendgrid sender reputation score dropped"
+  ],
+  "section": "Overview"
+ },
+ "76842dc8da8cf8ab3dee8eef": {
+  "doc_id": "PM-2025-06",
+  "questions": [
+   "duplicate order confirmations",
+   "what's causing duplicate order confirmation emails",
+   "slow work loop causing duplicate emails",
+   "how to fix duplicate order confirmation emails",
+   "what's the root cause of duplicate order confirmations"
+  ],
+  "section": "Root causes"
+ },
+ "77b727ca2669f7cd3d459fc8": {
+  "doc_id": "POL-POSTMORTEM",
+  "questions": [
+   "What's the customer impact summary?",
+   "What's the timeline for this incident?",
+   "What are the root causes of this issue?",
+   "What's the action plan for postmortem?",
+   "What went well during this incident?"
+  ],
+  "section": "Required sections"
+ },
+ "78cade141cc89bc30a5ac50d": {
+  "doc_id": "PM-2025-02",
+  "questions": [
+   "customers showing `NET::ERR_CERT_DATE_INVALID`",
+   "what does expired certificate mean in this context?",
+   "how do we fix expired certificate issue?",
+   "what's the impact of expired certificate on shopwave.com?",
+   "how much traffic was lost due to expired certificate?"
+  ],
+  "section": "Overview"
+ },
+ "799435e7bea426f24abdb1f9": {
+  "doc_id": "SVC-CHECKOUT",
+  "questions": [
+   "Who owns the checkout API?",
+   "What's the PagerDuty schedule for the checkout API?",
+   "Who's the engineering manager for checkout API?",
+   "What's the Slack channel for the checkout team?",
+   "What's the escalation path for checkout API issues outside of business hours?"
+  ],
+  "section": "Ownership and contacts"
+ },
+ "7b7f2a9977301fc40a7feebe": {
+  "doc_id": "PM-2025-02",
+  "questions": [
+   "website down",
+   "what's the root cause of expired cert",
+   "cert expired, site down",
+   "manual cert, no expiry monitoring",
+   "cert expiry issue"
+  ],
+  "section": "Root cause"
+ },
+ "7c451b2f662578197c61f7c1": {
+  "doc_id": "PM-2025-06",
+  "questions": [
+   "duplicate order confirmations",
+   "what time did the duplicate order confirmations start?",
+   "what happened to the notification service?",
+   "how did the notification service get rebalanced?",
+   "what was the cause of the duplicate order confirmations?"
+  ],
+  "section": "Timeline (CEST)"
+ },
+ "82a3ffd549382d224817ce75": {
+  "doc_id": "RB-010",
+  "questions": [
+   "how to revert bad deployment",
+   "what's the process for rolling back a deployment",
+   "what's the auto-sync policy and how to re-enable it",
+   "how long does auto-sync stay disabled after a rollback",
+   "what's the alert for auto-sync being disabled for more than 24 hours"
+  ],
+  "section": "After the incident"
+ },
+ "86720f33d5fe855cb42db469": {
+  "doc_id": "RB-005",
+  "questions": [
+   "Customer emails not arriving",
+   "What does \"lag decreasing steadily\" mean?",
+   "How do I check for duplicate emails?",
+   "What's the purpose of the \"dedup store in Redis\" part?",
+   "Can you explain \"SVC-IDENTITY-NOTIF\"?"
+  ],
+  "section": "Verify"
+ },
+ "87200dea947e9704a1786a90": {
+  "doc_id": "POL-CHANGE",
+  "questions": [
+   "What are the allowed deployment windows?",
+   "When can we deploy on weekends?",
+   "What's the process for production changes?",
+   "How do I know if a deployment is allowed?",
+   "What's the process for emergency changes?"
+  ],
+  "section": "Normal deployment windows"
+ },
+ "894e437fa523df7323e5e99c": {
+  "doc_id": "RB-009",
+  "questions": [
+   "cert renewal stuck",
+   "what does this section cover",
+   "help with certificate renewal",
+   "how to fix certificate issue",
+   "need to know how to fix expired cert"
+  ],
+  "section": "Mitigate"
+ },
+ "89a98ab4948ca8c9de43fc4d": {
+  "doc_id": "RB-001",
+  "questions": [
+   "what's the failing dependency in checkout api",
+   "how to find out which dependency is failing",
+   "check for errors in checkout api",
+   "what to do if checkout api errors started after deploy",
+   "check pod health for checkout api"
+  ],
+  "section": "Triage: find which dependency is failing (first 5 minutes)"
+ },
+ "8ac28fe9de11c7d1aaade8d1": {
+  "doc_id": "RB-003",
+  "questions": [
+   "customers experiencing slow checkout",
+   "what does this section explain about pgBouncer",
+   "kubectl -n data scale deploy/orders-pgbouncer --replicas=5",
+   "dont restart pgBouncer during peak traffic"
+  ],
+  "section": "Mitigate"
+ },
+ "8d46c3ab4a531ea8573c1cb2": {
+  "doc_id": "RB-004",
+  "questions": [
+   "redis-cache evictions",
+   "what does high eviction mean",
+   "how does allkeys-lru impact checkout idempotency",
+   "why is catalog fallback cache useless with high eviction",
+   "what are the consequences of high eviction in shopwave"
+  ],
+  "section": "Why it matters"
+ },
+ "8e7f37de3fc73d3676b8ea7f": {
+  "doc_id": "RB-004",
+  "questions": [
+   "What are the symptoms of high memory pressure in Redis?",
+   "What does \"RedisMemoryHigh\" alert mean?",
+   "How do I check for high evictions in Redis?",
+   "What's the threshold for `RedisEvictionsHigh` alert?",
+   "What's the max memory threshold for `RedisMemoryHigh` alert?"
+  ],
+  "section": "Overview"
+ },
+ "8f29809fca216ab448cfcdfd": {
+  "doc_id": "RB-010",
+  "questions": [
+   "Customers are seeing errors.",
+   "What's the process for rolling back a schema migration?",
+   "Can I rollback if the schema migration was non-backward compatible?",
+   "What's the rule for schema migrations?",
+   "Need guidance on rolling back a bad deployment with schema migration."
+  ],
+  "section": "Database migrations"
+ },
+ "91a53bccfa7ebc157a4bd840": {
+  "doc_id": "SVC-PAYMENTS",
+  "questions": [
+   "What's the Grafana dashboard for PSP health?",
+   "How do I check Stripe and Adyen status?",
+   "Show me the payment gateway service overview dashboards.",
+   "What's the link to the Stripe status page?",
+   "Where's the link to the Adyen status page?"
+  ],
+  "section": "Dashboards"
+ },
+ "9210576cf92d136fc651507c": {
+  "doc_id": "RB-001",
+  "questions": [
+   "high 5xx error rate escalation",
+   "what's the escalation path for high 5xx errors",
+   "escalate to SEV1 after 15 mins at SEV2",
+   "checkout tech lead page via `checkout-secondary` schedule",
+   "5xx error rate escalation after 15 mins at SEV2"
+  ],
+  "section": "Escalation"
+ },
+ "92818b6c2c795ce2f93edc33": {
+  "doc_id": "PM-2024-11",
+  "questions": [
+   "Checkout error rate spike at 18:04",
+   "What does this section mean about the pgBouncer pool size?",
+   "On-call restarted pgBouncer, what happened?",
+   "Why did the incident worsen after restarting pgBouncer?",
+   "How did the root cause of the incident get identified?"
+  ],
+  "section": "Timeline (CET)"
+ },
+ "93e26481d4b5e950cecbd05b": {
+  "doc_id": "PM-2026-08",
+  "questions": [
+   "logins/checkout failing",
+   "what does this section mean",
+   "what's the action item status",
+   "what's the rotation job issue",
+   "when is the rotation scheduled"
+  ],
+  "section": "Action items"
+ },
+ "96e3861da055b0d4b9192cf3": {
+  "doc_id": "RB-003",
+  "questions": [
+   "PgBouncerClientsWaiting alert",
+   "What does this section explain about PgBouncer connection pools?",
+   "Help, too many clients on db, checkout errors",
+   "What's the connection pool issue?"
+  ],
+  "section": "Overview"
+ },
+ "972614cd570947be893c8782": {
+  "doc_id": "PM-2025-04",
+  "questions": [
+   "Stripe down, but status says operational",
+   "What does \"psp.failover.percentage\" mean?",
+   "Why did failover route nothing?",
+   "What happened to Adyen auth volume?",
+   "How long did it take for Stripe to recover?"
+  ],
+  "section": "Timeline (CEST)"
+ },
+ "992006f7e719fc8ec782e837": {
+  "doc_id": "POL-SEVERITY",
+  "questions": [
+   "How to declare an incident in Slack",
+   "What's the process for declaring an incident?",
+   "/incident declare what's the severity level?",
+   "Need to declare an incident, what's the bot's role?",
+   "Where do I start the incident document?"
+  ],
+  "section": "How to declare an incident"
+ },
+ "9956ec76675f5409fd95dea9": {
+  "doc_id": "SVC-SEARCH",
+  "questions": [
+   "What's the catalog search API's language and framework?",
+   "How many replicas are there for the catalog search API?",
+   "What's the index alias for the live product index?",
+   "What's the process for reindexing the catalog?",
+   "What's the role of the catalog indexer in the catalog search process?"
+  ],
+  "section": "Architecture"
+ },
+ "9d54d073f788742a034a76cd": {
+  "doc_id": "SVC-SEARCH",
+  "questions": [
+   "What's the discovery team's role in catalog search?",
+   "Who owns the catalog search service?",
+   "discovery team, what's their schedule?",
+   "Who's responsible for catalog search?",
+   "discovery team, pagerduty schedule"
+  ],
+  "section": "Ownership"
+ },
+ "a3151f483633898c84209c14": {
+  "doc_id": "POL-POSTMORTEM",
+  "questions": [
+   "What's the Jira project for action items?",
+   "How long do I have to create action items after a postmortem?",
+   "What's the deadline for action items from SEV1 postmortems?",
+   "What happens if an action item is overdue?",
+   "How do I update the runbook if an action item changes a procedure?"
+  ],
+  "section": "Action items"
+ },
+ "a523ce85ab11dd7f6fa9cc27": {
+  "doc_id": "SVC-DATASTORES",
+  "questions": [
+   "What's the status of the shared data stores?",
+   "What's the role of the Platform Data team in this infrastructure?",
+   "How do product teams interact with the shared data stores?",
+   "What's the PagerDuty schedule for platform-data-primary?",
+   "What's the availability and capacity of the shared data stores?"
+  ],
+  "section": "Overview"
+ },
+ "a853c0adb2acc820913cb949": {
+  "doc_id": "POL-PEAK-READINESS",
+  "questions": [
+   "customers experiencing slow site load",
+   "what does peak event readiness checklist cover",
+   "checklist due 10 business days before event",
+   "when is peak event readiness checklist required",
+   "sign off checklist 10 business days before event"
+  ],
+  "section": "Overview"
+ },
+ "af937f9ecc95331a7cbe95e8": {
+  "doc_id": "RB-004",
+  "questions": [
+   "customer reports slow page load times",
+   "what does this section say about mitigating memory pressure",
+   "how do i deal with high evictions in redis",
+   "what's the recommended approach for dealing with cart snapshots",
+   "how can i increase redis memory capacity"
+  ],
+  "section": "Mitigate"
+ },
+ "b29b636bdf3499fc549a6eee": {
+  "doc_id": "POL-POSTMORTEM",
+  "questions": [
+   "what's the blameless postmortem process?",
+   "how do i quantify customer impact in a postmortem?",
+   "how do i describe what happened in a postmortem?",
+   "what's the focus of the postmortem process?",
+   "what's the difference between blame and focus in a postmortem?"
+  ],
+  "section": "Principles"
+ },
+ "b4cca447cedb66195382afdf": {
+  "doc_id": "RB-002",
+  "questions": [
+   "Partial failover percentage",
+   "How to test Adyen capacity with partial failover",
+   "What's the percentage for partial failover?",
+   "How do I route traffic for partial failover?",
+   "Help with partial failover setup"
+  ],
+  "section": "Partial failover"
+ },
+ "b538ebc57bb51826e7999fa2": {
+  "doc_id": "POL-PEAK-READINESS",
+  "questions": [
+   "customers experiencing slowdowns",
+   "what does extended on-call mean",
+   "how do i handle large email sends",
+   "what's the process for runbooks review",
+   "when is the change freeze in place"
+  ],
+  "section": "Operations"
+ },
+ "b6639db6a23dce9d8c65980e": {
+  "doc_id": "RB-007",
+  "questions": [
+   "401 errors, service outage",
+   "JWT signature validation failures",
+   "what to do when 401 errors happen",
+   "how to fix 401 errors",
+   "JWKS rotation job failed"
+  ],
+  "section": "Mitigate"
+ },
+ "b9f6623a1121d279832624d0": {
+  "doc_id": "POL-SEVERITY",
+  "questions": [
+   "what's the definition of SEV1?",
+   "how do i escalate an incident to the right team?",
+   "what's the difference between SEV2 and SEV3?",
+   "how do i know if an incident is SEV1 or SEV2?",
+   "what's the difference between SEV1 and SEV4?"
+  ],
+  "section": "Severity levels"
+ },
+ "bbcdf5ffa218570d7fafaa95": {
+  "doc_id": "RB-008",
+  "questions": [
+   "KubePodCrashLooping alerts",
+   "What does \"KubePodCrashLooping\" mean?",
+   "Help, pod restarting too much",
+   "What's the team responsible for this?"
+  ],
+  "section": "Overview"
+ },
+ "bf3252b0cafc819aede5ff5a": {
+  "doc_id": "PM-2026-08",
+  "questions": [
+   "Logins and checkout failing",
+   "What's the impact of the `jwks-rotation` job change?",
+   "Why are tokens failing after key rotation?",
+   "How did the pre-publication window issue affect users?",
+   "What caused the edge-gateway to fail?"
+  ],
+  "section": "Summary"
+ },
+ "bfff70c01a74b3f6b1d35f73": {
+  "doc_id": "SVC-IDENTITY-NOTIF",
+  "questions": [
+   "What's the JWT signing process like?",
+   "What's the refresh token lifetime?",
+   "How often are the signing keys rotated?",
+   "Where can I find the public keys?",
+   "What's the Kubernetes namespace for the identity service?"
+  ],
+  "section": "auth-service"
+ },
+ "c3e8ef4ea955d5161c2c6df2": {
+  "doc_id": "SVC-DATASTORES",
+  "questions": [
+   "Orders PGBouncer is down",
+   "What does \"pgbouncer_pools_client_waiting_connections\" measure?",
+   "Why is there a queue for orders?",
+   "How do we scale the PGBouncer pool?",
+   "What's the process for adjusting the pool size?"
+  ],
+  "section": "PgBouncer"
+ },
+ "c6f67016c95fdfa413bb902f": {
+  "doc_id": "SVC-SEARCH",
+  "questions": [
+   "What happens when Elasticsearch is down?",
+   "How does the search service handle price inaccuracies?",
+   "Why are search prices not always accurate?",
+   "What's the time limit for cached search results?",
+   "Explain the \"search.fallback-cache\" flag."
+  ],
+  "section": "Degradation modes"
+ },
+ "cbd49b49c4170924799b172d": {
+  "doc_id": "RB-003",
+  "questions": [
+   "Grafana platform data pgBouncer cl_waiting",
+   "What does this section explain about pgBouncer exhaustion?",
+   "Orders db connection pool exhausted, what to check?",
+   "Long transactions causing server connection issues?",
+   "How to find long running transactions?"
+  ],
+  "section": "Diagnose"
+ },
+ "cc3a01703d923d128695d4e4": {
+  "doc_id": "RB-004",
+  "questions": [
+   "customer reports slow performance",
+   "what does evictions below 50/s mean?",
+   "memory pressure high, what should i check?",
+   "how do i troubleshoot high evictions?",
+   "what's the threshold for memory pressure?"
+  ],
+  "section": "Verify"
+ },
+ "cd47e9fde45bf24559399255": {
+  "doc_id": "PM-2025-04",
+  "questions": [
+   "Stripe API slowdowns in EU",
+   "What's the failover status?",
+   "Why was failover not routing traffic?",
+   "Why was failover not working?",
+   "Why was failover not triggering?"
+  ],
+  "section": "Summary"
+ },
+ "cdc8803f4fd4a78e1ff7279a": {
+  "doc_id": "RB-010",
+  "questions": [
+   "how to rollback bad deployment",
+   "what to do if deployment is failing",
+   "what command to disable auto-sync",
+   "how to rollback to previous revision",
+   "what is the rollout status"
+  ],
+  "section": "Fast rollback (during an incident)"
+ },
+ "cdf464fd1768545a0ae90dce": {
+  "doc_id": "RB-010",
+  "questions": [
+   "LaunchDarkly flag issue",
+   "How to disable feature flag for rollback",
+   "Roll back with LaunchDarkly flag",
+   "Feature flag rollback, what's the process?",
+   "Roll back with LaunchDarkly, how?"
+  ],
+  "section": "Feature flags instead of rollback"
+ },
+ "ce9fef351bca664212fec738": {
+  "doc_id": "RB-002",
+  "questions": [
+   "Stripe down",
+   "What's the failover process?",
+   "How do I handle payments when Stripe's down?",
+   "Failover card payments, what's the next step?",
+   "Stripe failover, Adyen"
+  ],
+  "section": "Overview"
+ },
+ "cefee87a3a2b8cf73e5fbc68": {
+  "doc_id": "POL-CHANGE",
+  "questions": [
+   "Schema migrations during peak hours",
+   "What's the process for database upgrades?",
+   "Change reqs for infra upgrades, need to know the timeline",
+   "When can I run schema migrations?",
+   "How long do I need to give for infra upgrades?"
+  ],
+  "section": "Database and infrastructure changes"
+ },
+ "cfffb7843f5c3efa18a21d8a": {
+  "doc_id": "RB-003",
+  "questions": [
+   "Customers are experiencing checkout errors.",
+   "What does this section explain?",
+   "DB unavailable errors gone.  How do I verify?",
+   "Verify pgBouncer connection pool status.",
+   "How do I check if the connection pool is exhausted?"
+  ],
+  "section": "Verify"
+ },
+ "d07292914226fe306291acfe": {
+  "doc_id": "PM-2026-03",
+  "questions": [
+   "prices not showing up in search",
+   "what does this section mean?",
+   "search results stale, need to fix",
+   "what's the action to fix stale prices?",
+   "done with price updates, what's next?"
+  ],
+  "section": "Action items"
+ },
+ "d740ef63aa7800c88cc26877": {
+  "doc_id": "RB-001",
+  "questions": [
+   "customer payment failure",
+   "what are high 5xx errors",
+   "5xx error rate spike",
+   "payment page error",
+   "golden signals down"
+  ],
+  "section": "Symptoms"
+ },
+ "d985a52e37b7aa028e961d84": {
+  "doc_id": "PM-2024-11",
+  "questions": [
+   "Checkout traffic spiked 4.5x",
+   "What's the impact of scaling on PgBouncer?",
+   "How many pods were used for checkout-api?",
+   "What was the PgBouncer pool size and replicas?",
+   "What was the error ratio during the outage?"
+  ],
+  "section": "Summary"
+ },
+ "dcac061d04dc76cd5c7999da": {
+  "doc_id": "PM-2026-08",
+  "questions": [
+   "logins failing",
+   "what happened during jwt key rotation",
+   "checkouts failing",
+   "how many users were impacted",
+   "what time did this issue start?"
+  ],
+  "section": "Overview"
+ },
+ "dd6d22d48cddca4551650194": {
+  "doc_id": "RB-005",
+  "questions": [
+   "Customer emails not delivered",
+   "What does \"NotificationLagHigh\" alert mean?",
+   "What's the consumer group and topic for this alert?",
+   "How long is the email delivery SLO?",
+   "What's the threshold for \"NotificationLagHigh\" alert?"
+  ],
+  "section": "Overview"
+ },
+ "de8c779de25b91159a163337": {
+  "doc_id": "SVC-DATASTORES",
+  "questions": [
+   "Redis memory high",
+   "What does this section explain?",
+   "What's the max memory policy for redis?",
+   "What's the max memory usage for redis?",
+   "Alerts: what are the issues with redis?"
+  ],
+  "section": "redis-cache"
+ },
+ "e17f263f5b915ac4bc00f2fe": {
+  "doc_id": "PM-2026-08",
+  "questions": [
+   "customer logins failing",
+   "what's the root cause of JWT key rotation issues",
+   "jwks client not refetching on unknown kid",
+   "key rename issue causing unknown keys to be ignored",
+   "config key rename issue"
+  ],
+  "section": "Root causes"
+ },
+ "e3171e3efb52208d267778cd": {
+  "doc_id": "PM-2025-04",
+  "questions": [
+   "Stripe service degraded, impacting payments",
+   "What's the action plan for Stripe failover?",
+   "What's the status of the failover and RB-002?",
+   "How do we monitor Adyen auth volume?",
+   "When will the flags be merged?"
+  ],
+  "section": "Action items"
+ },
+ "e548793cf8983998969d07c3": {
+  "doc_id": "SVC-CHECKOUT",
+  "questions": [
+   "What's the status of async confirmation emails?",
+   "How do I enable degraded mode?",
+   "Can I enable degraded mode?",
+   "What's the difference between async confirmation and default?",
+   "What's the impact of degraded mode?"
+  ],
+  "section": "Feature flags"
+ },
+ "e7d872af33b209c175ef8cef": {
+  "doc_id": "PM-2025-04",
+  "questions": [
+   "what's the impact of the two-flag design?",
+   "what's the runbook's role in failover?",
+   "why was the status page delay a factor?"
+  ],
+  "section": "Root causes"
+ },
+ "e96e9c3eb841a8889b23a6c8": {
+  "doc_id": "POL-POSTMORTEM",
+  "questions": [
+   "what's the timeline for postmortem?",
+   "how long after incident resolution do we need to write the postmortem?",
+   "when is the reliability review meeting?",
+   "what's the postmortem archive id format?",
+   "how long after the incident is resolved should the postmortem be published?"
+  ],
+  "section": "Timeline"
+ },
+ "eb6f69a82f52c38f53395f77": {
+  "doc_id": "RB-008",
+  "questions": [
+   "CrashLoopBackOff after deploy",
+   "How to handle OOMKilled without deploy",
+   "How to fix slow startup app",
+   "What to do when liveness probe kills app",
+   "Dependency crash fix"
+  ],
+  "section": "Mitigate"
+ },
+ "ed74f326ae5e5e7b4635fe06": {
+  "doc_id": "RB-006",
+  "questions": [
+   "Disk full",
+   "What does this section cover?",
+   "Can I delete the `products-live` index?",
+   "How do I fix a red index that can't recover?",
+   "What's the process for node loss?"
+  ],
+  "section": "Mitigate"
+ },
+ "f17ba1181e5b7d039e1d7ec8": {
+  "doc_id": "RB-008",
+  "questions": [
+   "Customers experiencing slow performance",
+   "What does this section cover?",
+   "Pods crashing, memory usage high, no restarts?",
+   "How do I check for pods in crashloopbackoff or oomkilled?"
+  ],
+  "section": "Verify"
+ },
+ "f286cf9a47e67473afeb59e4": {
+  "doc_id": "SVC-DATASTORES",
+  "questions": [
+   "Orders DB status",
+   "What's the orders db setup?",
+   "How do I failover to the orders db?",
+   "What's the pgBackRest backup schedule for orders db?",
+   "What's the point-in-time recovery window for orders db?"
+  ],
+  "section": "orders-db (PostgreSQL)"
+ },
+ "f36681b0a20ac34f082206cc": {
+  "doc_id": "POL-CHANGE",
+  "questions": [
+   "Production down during holidays",
+   "What's the scope of production freeze?",
+   "Can I make changes during a freeze?",
+   "What's the definition of emergency change?",
+   "When is the production freeze?"
+  ],
+  "section": "Change freezes"
+ },
+ "f3d319c97b0b1014bff32bb1": {
+  "doc_id": "PM-2025-02",
+  "questions": [
+   "cdn-cert-expiry alerts",
+   "what does this section mean",
+   "what's the status of the certificate",
+   "where are the break-glass credentials",
+   "how can we automate certificate renewal"
+  ],
+  "section": "Action items"
+ },
+ "f42bc589adc16c46d09fd4ca": {
+  "doc_id": "PM-2025-06",
+  "questions": [
+   "Customers received duplicate order confirmation emails.",
+   "What's the impact of the notification-service deploy?",
+   "How did the rebalances affect the email delivery?",
+   "What's the max.poll.interval.ms value?",
+   "Why were consumers kicked out of the group?"
+  ],
+  "section": "Summary"
+ },
+ "f472e0ae2e684528ea2a5f0f": {
+  "doc_id": "SVC-PAYMENTS",
+  "questions": [
+   "What's the ownership team for payments-gateway service?",
+   "Who has access to raw request logs for payments-gateway?",
+   "Who's responsible for payments-gateway service?",
+   "What's the PCI DSS scope for payments-gateway?",
+   "Who can execute on payments-gateway pods?"
+  ],
+  "section": "Ownership and contacts"
+ },
+ "f9e9c9839a83823006a5a11c": {
+  "doc_id": "PM-2025-02",
+  "questions": [
+   "website down",
+   "what happened to shopwave.com",
+   "how did we fix shopwave.com outage",
+   "when did shopwave.com go down",
+   "what was the root cause of shopwave.com outage"
+  ],
+  "section": "Timeline (CET)"
+ }
+}

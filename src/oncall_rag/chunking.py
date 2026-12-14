@@ -44,6 +44,7 @@ class Chunk:
     heading: str
     content: str
     embed_text: str = field(repr=False, default="")
+    annotations: str = field(repr=False, default="")  # generated "questions this section answers" (enrich.py)
 
 
 def load_document(path: Path, root: Path | None = None) -> SourceDocument:
